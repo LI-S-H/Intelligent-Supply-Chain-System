@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${supply.datasource.driver-class-name}
+      url: jdbc:mysql://${supply.datasource.host}:${supply.datasource.port}/${supply.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${supply.datasource.username}
+      password: ${supply.datasource.password}
+  redis:
+    host: ${supply.redis.host}
+    port: ${supply.redis.port}
+    password: ${supply.redis.password}
+
+mybatis:
+  #mapper配置文件
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.sky.entity
+  configuration:
+    #开启驼峰命名
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      Li:
+        mapper: debug
+        service: info
+        controller: info

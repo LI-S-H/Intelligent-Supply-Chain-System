@@ -1,0 +1,94 @@
+# ========================
+# 编译和构建产物
+# ========================
+
+# Maven
+target/
+!src/main/resources/application*.yml
+!src/main/resources/application*.properties
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# ========================
+# 日志和临时文件
+# ========================
+
+*.log
+logs/
+tmp/
+temp/
+
+# ========================
+# 操作系统文件
+# ========================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.__MACOSX
+
+# ========================
+# Spring Boot 特定
+# ========================
+
+# 可执行 JAR 文件
+*.jar
+!spring-boot-*.jar
+
+# 解压后的启动结构
+*/BOOT-INF/
+
+# ========================
+# 其他
+# ========================
+
+# 覆盖文件（如 application-local.yml）
+application-*.yml
+application-*.properties
+!application.yml
+!application.properties
+
+# 敏感配置文件（根据实际项目调整）
+config/
+.env
+.env.local
+
+# 依赖管理
+node_modules/
+
+# 证书和密钥
+*.pem
+*.key
+*.crt
+*.keystore
+*.jks
+
+# 备份文件
+*~
+*.bak
+*.swp
