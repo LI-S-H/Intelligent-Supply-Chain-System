@@ -31,7 +31,7 @@ public class ProductController {
      */
     @GetMapping("/page")
     public Result<ArrayResult> page(ProductInfoPageDTO productInfoPageDTO){
-        log.info("分页查询商品信息，参数：{}",productInfoPageDTO);
+        log.info("请求参数：{}", productInfoPageDTO);
         List<ProductInfoPageVo> array = productService.page(productInfoPageDTO);
         return Result.success(new ArrayResult(array));
     }
@@ -89,6 +89,7 @@ public class ProductController {
        */
     @GetMapping("/categorylist")
     public Result<ArrayResult> parentCategoryList(){
+        log.info("查询商品父分类列表");
         List<CategoryListVo> array = productService.parentCategoryList();
         return Result.success(new ArrayResult(array));
     }
@@ -98,6 +99,7 @@ public class ProductController {
        */
     @GetMapping("/categorylist/{id}")
     public Result<ArrayResult> sonCategoryList(@PathVariable Long id){
+        log.info("查询商品子分类列表，参数：{}",id);
         List<CategoryListVo> array = productService.sonCategoryList(id);
         return Result.success(new ArrayResult(array));
      }
