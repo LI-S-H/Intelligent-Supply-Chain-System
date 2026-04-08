@@ -1,0 +1,19 @@
+package com.Li.mapper;
+
+import com.Li.dto.ProductInfoPageDTO;
+import com.Li.entity.ProductInfo;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.github.pagehelper.Page;
+import org.apache.ibatis.annotations.Mapper;
+
+@Mapper
+public  interface ProductMapper extends BaseMapper<ProductInfo> {
+
+    /**
+     * 分页查询
+     *
+     * @param productInfoPageDTO
+     * @return
+     */
+    Page<ProductInfo> page(ProductInfoPageDTO productInfoPageDTO);
+}
