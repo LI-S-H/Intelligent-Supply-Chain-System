@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
@@ -26,14 +27,16 @@ public class ProductInfo {
     private String unit;// 单位
     private BigDecimal price;// 价格
     private BigDecimal costPrice;// 成本价
-    private String weight;//重量
-    private String volume;//体积
-    private String status;//状态
+    private BigDecimal weight;//重量
+    private BigDecimal volume;//体积
+    private Integer status;//状态,0-禁用,1-启用
     //插入时自动填充字段
     @TableField(fill = FieldFill.INSERT)
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private String createTime;//创建时间
     @TableField(fill = FieldFill.INSERT_UPDATE)
+    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private String updateTime;//修改时间
-    private String categoryId;//分类id
+    private Long categoryId;//分类id
     private Integer delFlag;//删除状态,0-正常,1-删除
 }

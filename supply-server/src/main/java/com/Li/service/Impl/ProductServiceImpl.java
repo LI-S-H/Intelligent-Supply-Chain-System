@@ -1,16 +1,22 @@
 package com.Li.service.Impl;
 
 import com.Li.constant.MessageConstant;
+import com.Li.dto.ProductInfoDTO;
 import com.Li.dto.ProductInfoPageDTO;
+import com.Li.entity.ProductCategory;
 import com.Li.entity.ProductInfo;
 import com.Li.exception.BusinessException;
+import com.Li.mapper.ProductCategoryMapper;
 import com.Li.mapper.ProductMapper;
 import com.Li.service.ProductService;
 import com.Li.vo.ProductInfoPageVo;
+import com.Li.vo.ProductInfoVo;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
 
@@ -18,6 +24,8 @@ import java.util.List;
 public class ProductServiceImpl  implements ProductService {
     @Autowired
     private ProductMapper productMapper;
+    @Autowired
+    private ProductCategoryMapper productCategoryMapper;
 
     /**
      * 分页查询
@@ -47,4 +55,76 @@ public class ProductServiceImpl  implements ProductService {
         }
         productMapper.deleteBatchIds(ids);
     }
+
+    /**
+     * 添加商品
+     * @param productInfoDTO
+     */
+    @Override
+    public void add(ProductInfoDTO productInfoDTO) {
+        if(productInfoDTO == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //将DTO对象转换为实体对象
+        ProductInfo productInfo = new ProductInfo();
+        BeanUtils.copyProperties(productInfoDTO,productInfo);
+        productInfo.setDelFlag(0);
+        productInfo.setStatus(0);
+        productMapper.insert(productInfo);
+    }
+
+    /**
+     * 查询商品信息
+     * @param id
+     * @return
+     */
+    @Override
+    public ProductInfoVo show(Long id) {
+        //参数校验
+        if(id== null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        ProductInfo productInfo = productMapper.selectById(id);
+        //判断商品是否存在
+        if(productInfo== null){
+            throw new BusinessException(MessageConstant.PRODUCT_NOT_EXIST);
+        }
+        //封装商品信息数据
+        ProductInfoVo productInfoVo = new ProductInfoVo();
+        BeanUtils.copyProperties(productInfo,productInfoVo);
+
+        //查询商品分类信息
+        ProductCategory productCategory = productCategoryMapper.selectById(productInfo.getCategoryId());
+        if(productCategory== null){
+            throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
+        }
+        //判断是否为父级分类
+        if(productCategory.getParentId().equals(0L)){
+            //是父级分类，直接设置父分类名称
+            productInfoVo.setParentCategoryName(productCategory.getCategoryName());
+            productInfoVo.setCategoryName(null);
+        }else {
+            //不是父级分类，查询父级分类名称
+            ProductCategory parentProductCategory = productCategoryMapper.selectById(productCategory.getParentId());
+            //设置父级和子分类名称
+            productInfoVo.setParentCategoryName(parentProductCategory.getCategoryName());
+            productInfoVo.setCategoryName(productCategory.getCategoryName());
+        }
+
+        return productInfoVo;
+    }
+
+    /**
+     * 编辑商品信息
+     * @param productInfoDTO
+     */
+    @Override
+    public void edit(ProductInfoDTO productInfoDTO) {
+        ProductInfo productInfo = new ProductInfo();
+        BeanUtils.copyProperties(productInfoDTO,productInfo);
+        productMapper.updateById(productInfo);
+    }
+
+
+
 }

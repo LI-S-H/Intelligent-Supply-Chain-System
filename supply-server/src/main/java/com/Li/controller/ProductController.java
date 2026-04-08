@@ -1,10 +1,12 @@
 package com.Li.controller;
 
+import com.Li.dto.ProductInfoDTO;
 import com.Li.dto.ProductInfoPageDTO;
-import com.Li.result.PageResult;
+import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.ProductService;
 import com.Li.vo.ProductInfoPageVo;
+import com.Li.vo.ProductInfoVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -26,10 +28,10 @@ public class ProductController {
      * @return
      */
     @GetMapping("/page")
-    public Result<PageResult> page(ProductInfoPageDTO productInfoPageDTO){
+    public Result<ArrayResult> page(ProductInfoPageDTO productInfoPageDTO){
         log.info("分页查询商品信息，参数：{}",productInfoPageDTO);
         List<ProductInfoPageVo> array = productService.page(productInfoPageDTO);
-        return Result.success(new PageResult(array));
+        return Result.success(new ArrayResult(array));
     }
 
     /**
@@ -44,4 +46,39 @@ public class ProductController {
         return Result.success();
     }
 
+    /**
+      * 添加商品
+      * @param productInfoDTO
+      * @return
+      */
+    @PostMapping("/add")
+    public Result add(@RequestBody ProductInfoDTO productInfoDTO){
+        log.info("添加商品，参数：{}", productInfoDTO);
+        productService.add(productInfoDTO);
+        return Result.success();
+     }
+
+     /**
+      * 查询商品信息
+      * @param id
+      * @return
+      */
+    @GetMapping("/show")
+    public Result<ProductInfoVo> show(Long id){
+        log.info("查询商品信息，参数：{}",id);
+        ProductInfoVo productInfoVo = productService.show(id);
+        return Result.success(productInfoVo);
+    }
+
+    /**
+      * 编辑商品信息
+      * @param productInfoDTO
+      * @return
+      */
+    @PutMapping("/edit")
+    public Result edit(@RequestBody ProductInfoDTO productInfoDTO){
+        log.info("编辑商品信息，参数：{}", productInfoDTO);
+        productService.edit(productInfoDTO);
+        return Result.success();
+     }
 }

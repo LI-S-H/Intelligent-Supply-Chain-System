@@ -9,6 +9,6 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class PageResult {
+public class ArrayResult {
     private List<?> array;// 数据
 }
