@@ -2,6 +2,7 @@ package com.Li.mapper;
 
 import com.Li.dto.ProductInfoPageDTO;
 import com.Li.entity.ProductInfo;
+import com.Li.vo.ProductInfoPageVo;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
@@ -15,5 +16,5 @@ public  interface ProductMapper extends BaseMapper<ProductInfo> {
      * @param productInfoPageDTO
      * @return
      */
-    Page<ProductInfo> page(ProductInfoPageDTO productInfoPageDTO);
+    Page<ProductInfoPageVo> page(ProductInfoPageDTO productInfoPageDTO);
 }

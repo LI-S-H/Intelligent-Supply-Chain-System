@@ -2,10 +2,13 @@ package com.Li.service;
 
 
 import com.Li.dto.ProductInfoPageDTO;
-import com.Li.entity.ProductInfo;
+import com.Li.vo.ProductInfoPageVo;
 
 import java.util.List;
 
 public interface ProductService {
-    List<ProductInfo> page(ProductInfoPageDTO productInfoPageDTO);
+    List<ProductInfoPageVo> page(ProductInfoPageDTO productInfoPageDTO);
+
+
+    void delete(List<Long> ids);
 }
