@@ -3,6 +3,8 @@ package com.Li.service;
 
 import com.Li.dto.ProductInfoDTO;
 import com.Li.dto.ProductInfoPageDTO;
+import com.Li.entity.ProductCategory;
+import com.Li.vo.CategoryListVo;
 import com.Li.vo.ProductInfoPageVo;
 import com.Li.vo.ProductInfoVo;
 
@@ -20,4 +22,7 @@ public interface ProductService {
 
     void edit(ProductInfoDTO productInfoDTO);
 
+    List<CategoryListVo> parentCategoryList();
+
+    List<CategoryListVo> sonCategoryList(Long id);
 }

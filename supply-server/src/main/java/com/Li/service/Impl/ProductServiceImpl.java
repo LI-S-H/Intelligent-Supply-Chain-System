@@ -9,16 +9,18 @@ import com.Li.exception.BusinessException;
 import com.Li.mapper.ProductCategoryMapper;
 import com.Li.mapper.ProductMapper;
 import com.Li.service.ProductService;
+import com.Li.vo.CategoryListVo;
 import com.Li.vo.ProductInfoPageVo;
 import com.Li.vo.ProductInfoVo;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ProductServiceImpl  implements ProductService {
@@ -39,9 +41,8 @@ public class ProductServiceImpl  implements ProductService {
             throw new BusinessException(MessageConstant.PARAM_NULL);
         }
         PageHelper.startPage(productInfoPageDTO.getPage(),productInfoPageDTO.getPageSize());
-        Page<ProductInfoPageVo> page = productMapper.page(productInfoPageDTO);
-        List<ProductInfoPageVo> array = page.getResult();
-        return array;
+        List<ProductInfoPageVo> page = productMapper.page(productInfoPageDTO);
+        return page;
     }
 
     /**
@@ -125,6 +126,45 @@ public class ProductServiceImpl  implements ProductService {
         productMapper.updateById(productInfo);
     }
 
+    /**
+     * 查询商品父分类列表
+     * @return
+     */
+    @Override
+    public List<CategoryListVo> parentCategoryList() {
+        LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
+        //查询父级分类列表
+        lq.select(ProductCategory::getId,ProductCategory::getCategoryName)
+          .eq(ProductCategory::getParentId,0L);
+        List<ProductCategory> categoryList = productCategoryMapper.selectList(lq);
+        //封装数据
+        List<CategoryListVo> array = categoryList.stream().map(item -> {
+            CategoryListVo vo = new CategoryListVo();
+            vo.setId(item.getId());
+            vo.setName(item.getCategoryName());
+            return vo;
+        }).collect(Collectors.toList());
+        return array;
+    }
 
-
+    /**
+     * 查询商品子分类列表
+     * @param id
+     * @return
+     */
+    @Override
+    public List<CategoryListVo> sonCategoryList(Long id) {
+        LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
+        //查询子分类列表
+        lq.eq(ProductCategory::getParentId,id);
+        List<ProductCategory> categoryList = productCategoryMapper.selectList(lq);
+        //封装数据
+        List<CategoryListVo> array = categoryList.stream().map(item -> {
+            CategoryListVo vo = new CategoryListVo();
+            vo.setId(item.getId());
+            vo.setName(item.getCategoryName());
+            return vo;
+        }).collect(Collectors.toList());
+        return array;
+    }
 }

@@ -2,9 +2,11 @@ package com.Li.controller;
 
 import com.Li.dto.ProductInfoDTO;
 import com.Li.dto.ProductInfoPageDTO;
+import com.Li.entity.ProductCategory;
 import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.ProductService;
+import com.Li.vo.CategoryListVo;
 import com.Li.vo.ProductInfoPageVo;
 import com.Li.vo.ProductInfoVo;
 import lombok.extern.slf4j.Slf4j;
@@ -80,5 +82,23 @@ public class ProductController {
         log.info("编辑商品信息，参数：{}", productInfoDTO);
         productService.edit(productInfoDTO);
         return Result.success();
+     }
+
+     /**
+      * 查询商品父分类列表
+       */
+    @GetMapping("/categorylist")
+    public Result<ArrayResult> parentCategoryList(){
+        List<CategoryListVo> array = productService.parentCategoryList();
+        return Result.success(new ArrayResult(array));
+    }
+
+    /**
+      * 查询商品子分类列表
+       */
+    @GetMapping("/categorylist/{id}")
+    public Result<ArrayResult> sonCategoryList(@PathVariable Long id){
+        List<CategoryListVo> array = productService.sonCategoryList(id);
+        return Result.success(new ArrayResult(array));
      }
 }

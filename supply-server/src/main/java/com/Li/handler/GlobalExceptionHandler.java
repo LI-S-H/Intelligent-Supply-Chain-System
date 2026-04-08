@@ -7,6 +7,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.sql.SQLException;
+
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
@@ -29,7 +31,16 @@ public class GlobalExceptionHandler {
         return Result.error(e.getMessage());
     }
 
-     /**
+    /**
+     * 捕获SQL错误异常
+     */
+    @ExceptionHandler(SQLException.class)
+    public Result sqlHandler(SQLException  e) {
+        log.error("发生SQL错误异常！原因是：{}", e.getMessage());
+        return Result.error("发生SQL错误异常！请联系管理员");
+    }
+
+    /**
      * 捕获其他异常
      */
      @ExceptionHandler(Exception.class)

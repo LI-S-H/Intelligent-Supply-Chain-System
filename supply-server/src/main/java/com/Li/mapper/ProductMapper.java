@@ -7,6 +7,8 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.github.pagehelper.Page;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 @Mapper
 public  interface ProductMapper extends BaseMapper<ProductInfo> {
 
@@ -16,5 +18,5 @@ public  interface ProductMapper extends BaseMapper<ProductInfo> {
      * @param productInfoPageDTO
      * @return
      */
-    Page<ProductInfoPageVo> page(ProductInfoPageDTO productInfoPageDTO);
+    List<ProductInfoPageVo> page(ProductInfoPageDTO productInfoPageDTO);
 }
