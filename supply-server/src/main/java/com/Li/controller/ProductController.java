@@ -2,7 +2,6 @@ package com.Li.controller;
 
 import com.Li.dto.ProductInfoDTO;
 import com.Li.dto.ProductInfoPageDTO;
-import com.Li.entity.ProductCategory;
 import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.ProductService;
@@ -61,7 +60,7 @@ public class ProductController {
      }
 
      /**
-      * 查询商品信息
+      * 根据ID查询商品信息
       * @param id
       * @return
       */
@@ -87,7 +86,7 @@ public class ProductController {
      /**
       * 查询商品父分类列表
        */
-    @GetMapping("/categorylist")
+    @GetMapping("/categorylist/parent")
     public Result<ArrayResult> parentCategoryList(){
         log.info("查询商品父分类列表");
         List<CategoryListVo> array = productService.parentCategoryList();
@@ -95,12 +94,32 @@ public class ProductController {
     }
 
     /**
+      * 根据父类ID查询商品子分类列表
+       */
+    @GetMapping("/categorylist/parent/{parentId}")
+    public Result<ArrayResult> sonCategoryListById(@PathVariable Long parentId){
+        log.info("根据父类ID查询商品子分类列表，参数：{}",parentId);
+        List<CategoryListVo> array = productService.sonCategoryListById(parentId);
+        return Result.success(new ArrayResult(array));
+     }
+
+     /**
       * 查询商品子分类列表
        */
-    @GetMapping("/categorylist/{id}")
-    public Result<ArrayResult> sonCategoryList(@PathVariable Long id){
-        log.info("查询商品子分类列表，参数：{}",id);
-        List<CategoryListVo> array = productService.sonCategoryList(id);
+    @GetMapping("/categorylist/son")
+    public Result<ArrayResult> sonCategoryList(){
+        log.info("查询商品子分类列表");
+        List<CategoryListVo> array = productService.sonCategoryList();
         return Result.success(new ArrayResult(array));
+     }
+
+     /**
+      * 根据子类ID查询商品父分类
+       */
+    @GetMapping("/categorylist/son/{id}")
+    public Result<CategoryListVo> sonCategoryListByParentId(@PathVariable Long id){
+        log.info("根据子类ID查询商品父分类列表，参数：{}",id);
+        CategoryListVo vo = productService.parentCategoryById(id);
+        return Result.success(vo);
      }
 }

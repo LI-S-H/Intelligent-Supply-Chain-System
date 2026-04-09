@@ -75,7 +75,7 @@ public class ProductServiceImpl  implements ProductService {
     }
 
     /**
-     * 查询商品信息
+     * 根据ID查询商品信息
      * @param id
      * @return
      */
@@ -148,12 +148,12 @@ public class ProductServiceImpl  implements ProductService {
     }
 
     /**
-     * 查询商品子分类列表
+     * 根据父类ID查询商品子分类列表
      * @param id
      * @return
      */
     @Override
-    public List<CategoryListVo> sonCategoryList(Long id) {
+    public List<CategoryListVo> sonCategoryListById(Long id) {
         LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
         //查询子分类列表
         lq.eq(ProductCategory::getParentId,id);
@@ -166,5 +166,59 @@ public class ProductServiceImpl  implements ProductService {
             return vo;
         }).collect(Collectors.toList());
         return array;
+    }
+
+    /**
+     * 查询商品子分类列表
+     * @return
+     */
+    @Override
+    public List<CategoryListVo> sonCategoryList() {
+        LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
+        //查询子分类列表
+        lq.ne(ProductCategory::getParentId,0L)
+                .select(ProductCategory::getId,ProductCategory::getCategoryName);
+        List<ProductCategory> categoryList = productCategoryMapper.selectList(lq);
+        //封装数据
+        List<CategoryListVo> array = categoryList.stream().map(item -> {
+            CategoryListVo vo = new CategoryListVo();
+            vo.setId(item.getId());
+            vo.setName(item.getCategoryName());
+            return vo;
+        }).collect(Collectors.toList());
+        return array;
+    }
+
+    /**
+     * 根据子分类ID查询父级分类
+     * @param id
+     * @return
+     */
+    @Override
+    public CategoryListVo parentCategoryById(Long id) {
+        //参数校验
+        if(id== null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        LambdaQueryWrapper<ProductCategory> lq1 = new LambdaQueryWrapper<>();
+        //查询子分类信息
+        lq1.eq(ProductCategory::getId,id);
+        ProductCategory productCategory = productCategoryMapper.selectOne(lq1);
+        if(productCategory== null){
+            throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
+        }
+        //查询父级分类信息
+        LambdaQueryWrapper<ProductCategory> lq2 = new LambdaQueryWrapper<>();
+        lq2.eq(ProductCategory::getId,productCategory.getParentId())
+                .select(ProductCategory::getId,ProductCategory::getCategoryName);
+        ProductCategory parentProductCategory = productCategoryMapper.selectOne(lq2);
+        if(parentProductCategory== null){
+            throw new BusinessException(MessageConstant.PARENT_CATEGORY_NOT_EXIST);
+        }
+        //封装数据
+        CategoryListVo vo = new CategoryListVo();
+        vo.setId(parentProductCategory.getId());
+        vo.setName(parentProductCategory.getCategoryName());
+        return vo;
     }
 }

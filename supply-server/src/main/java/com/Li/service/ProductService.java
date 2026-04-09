@@ -24,5 +24,9 @@ public interface ProductService {
 
     List<CategoryListVo> parentCategoryList();
 
-    List<CategoryListVo> sonCategoryList(Long id);
+    List<CategoryListVo> sonCategoryListById(Long id);
+
+    List<CategoryListVo> sonCategoryList();
+
+    CategoryListVo parentCategoryById(Long id);
 }

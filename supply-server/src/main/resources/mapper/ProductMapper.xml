@@ -27,5 +27,6 @@
         <if test="categoryId != null and categoryId != ''">
             and pi.category_id = #{categoryId}
         </if>
+        order by pi.update_time desc
     </select>
 </mapper>
