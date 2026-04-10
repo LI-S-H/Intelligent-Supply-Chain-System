@@ -1,7 +1,9 @@
 package com.Li.service.Impl;
 
+import com.Li.constant.MessageConstant;
 import com.Li.dto.ProductCategoryDTO;
 import com.Li.entity.ProductCategory;
+import com.Li.exception.BusinessException;
 import com.Li.mapper.ProductCategoryMapper;
 import com.Li.service.ProductCategoryService;
 import com.Li.vo.ProductCategoryVo;
@@ -33,6 +35,10 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
      */
     @Override
     public List<ProductCategoryVo> pageParentCategory(ProductCategoryDTO productCategoryDTO) {
+        //参数校验
+        if(productCategoryDTO == null|| productCategoryDTO.getPage() == null || productCategoryDTO.getPageSize() == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
         //配置查询条件和分页参数
         LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
         Page<ProductCategory> page = new Page<>(productCategoryDTO.getPage(), productCategoryDTO.getPageSize());
