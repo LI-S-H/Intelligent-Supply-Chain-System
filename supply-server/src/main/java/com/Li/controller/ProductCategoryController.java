@@ -2,6 +2,7 @@ package com.Li.controller;
 
 
 import com.Li.dto.ProductCategoryDTO;
+import com.Li.dto.ProductCategoryEditDTO;
 import com.Li.entity.ProductCategory;
 import com.Li.result.ArrayResult;
 import com.Li.result.Result;
@@ -77,6 +78,13 @@ public class ProductCategoryController {
     public Result deleteCategory(@RequestParam List<Long> ids) {
         log.info("删除分类参数：{}", ids);
         productCategoryService.delete(ids);
+        return Result.success();
+    }
+
+    @PutMapping("/edit")
+    public Result editCategory(@RequestBody ProductCategoryEditDTO productCategoryEditDTO) {
+        log.info("修改分类参数：{}", productCategoryEditDTO);
+        productCategoryService.editCategory(productCategoryEditDTO);
         return Result.success();
     }
 }

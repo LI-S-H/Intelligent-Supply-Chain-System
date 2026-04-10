@@ -1,6 +1,7 @@
 package com.Li.service;
 
 import com.Li.dto.ProductCategoryDTO;
+import com.Li.dto.ProductCategoryEditDTO;
 import com.Li.entity.ProductCategory;
 import com.Li.vo.ProductCategoryVo;
 
@@ -23,4 +24,6 @@ public interface ProductCategoryService  {
     void addCategory(ProductCategory productCategory);
 
     void delete(List<Long> ids);
+
+    void editCategory(ProductCategoryEditDTO productCategoryEditDTO);
 }

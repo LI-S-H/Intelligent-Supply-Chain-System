@@ -1,6 +1,7 @@
 package com.Li.service.Impl;
 
 import com.Li.constant.MessageConstant;
+import com.Li.constant.StatusConstant;
 import com.Li.dto.ProductInfoDTO;
 import com.Li.dto.ProductInfoPageDTO;
 import com.Li.entity.ProductCategory;
@@ -50,9 +51,19 @@ public class ProductServiceImpl  implements ProductService {
      */
     @Override
     public void delete(List<Long> ids) {
-        if(ids== null || ids.size()==0){
+        //参数校验
+        if(ids== null || ids.isEmpty()){
             throw new BusinessException(MessageConstant.PARAM_NULL);
         }
+        //判断商品状态是否为启用,如果启用则不能删除
+        LambdaQueryWrapper<ProductInfo> lq = new LambdaQueryWrapper<>();
+        lq.in(ProductInfo::getId, ids)
+                .eq(ProductInfo::getStatus, StatusConstant.ENABLE);
+        List<ProductInfo> productInfos = productMapper.selectList(lq);
+        if(productInfos != null && !productInfos.isEmpty()){
+            throw new BusinessException(MessageConstant.PRODUCT_ENABLE);
+        }
+        //批量删除
         productMapper.deleteBatchIds(ids);
     }
 
@@ -127,9 +138,31 @@ public class ProductServiceImpl  implements ProductService {
      */
     @Override
     public void edit(ProductInfoDTO productInfoDTO) {
+        //参数校验
+        if(productInfoDTO == null || productInfoDTO.getId() == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //判断商品是否存在
+        ProductInfo product = productMapper.selectById(productInfoDTO.getId());
+        if(product== null){
+            throw new BusinessException(MessageConstant.PRODUCT_NOT_EXIST);
+        }
+        //判断商品编码是否存在
+        if(productInfoDTO.getProductCode()!= null){
+            ProductInfo productInfo = productMapper.selectOne(new LambdaQueryWrapper<ProductInfo>().eq(ProductInfo::getProductCode, productInfoDTO.getProductCode()));
+            if(productInfo != null && !productInfo.getId().equals(productInfoDTO.getId())){
+                throw new BusinessException(MessageConstant.PRODUCT_EXIST);
+            }
+        }
+        //判断传过来的状态是否合法
+        if(productInfoDTO.getStatus() != null && !productInfoDTO.getStatus().equals(StatusConstant.DISABLE) && !productInfoDTO.getStatus().equals(StatusConstant.ENABLE)){
+            throw new BusinessException(MessageConstant.STATUE_INVALID);
+        }
+        //将DTO对象转换为实体对象
         ProductInfo productInfo = new ProductInfo();
         BeanUtils.copyProperties(productInfoDTO,productInfo);
         productMapper.updateById(productInfo);
+
     }
 
     /**

@@ -2,9 +2,12 @@ package com.Li.service.Impl;
 
 import com.Li.constant.MessageConstant;
 import com.Li.dto.ProductCategoryDTO;
+import com.Li.dto.ProductCategoryEditDTO;
 import com.Li.entity.ProductCategory;
+import com.Li.entity.ProductInfo;
 import com.Li.exception.BusinessException;
 import com.Li.mapper.ProductCategoryMapper;
+import com.Li.mapper.ProductMapper;
 import com.Li.service.ProductCategoryService;
 import com.Li.vo.ProductCategoryVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -27,7 +30,8 @@ import java.util.List;
 public class ProductCategoryServiceImpl implements ProductCategoryService {
     @Autowired
     private ProductCategoryMapper productCategoryMapper;
-
+    @Autowired
+    private ProductMapper productMapper;
     /**
      * 获取父级分类
      *
@@ -106,15 +110,101 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
     }
 
     /**
-     * 删除分类
-     *
+     * 批量删除分类
      * @param ids
      */
     @Override
     public void delete(List<Long> ids) {
+        //参数校验
         if(ids == null || ids.isEmpty()){
             throw new BusinessException(MessageConstant.PARAM_NULL);
         }
+        //判断分类是否存在
+        LambdaQueryWrapper<ProductCategory> lq1 = new LambdaQueryWrapper<>();
+        lq1.in(ProductCategory::getId, ids);
+        List<ProductCategory> categories = productCategoryMapper.selectList(lq1);
+        if(categories == null || categories.size() != ids.size()){
+            throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
+        }
+
+        //判断分类是否有子分类，如果有则不允许删除
+        LambdaQueryWrapper<ProductCategory> lq2 = new LambdaQueryWrapper<>();
+        lq2.in(ProductCategory::getParentId, ids);
+        if(productCategoryMapper.selectCount(lq2) > 0){
+            throw new BusinessException(MessageConstant.CATEGORY_HAS_SON);
+        }
+
+        //判断分类是否有商品，如果有则不允许删除
+        LambdaQueryWrapper<ProductInfo> lq3 = new LambdaQueryWrapper<>();
+        lq3.in(ProductInfo::getCategoryId, ids);
+        if(productMapper.selectCount(lq3) > 0){
+            throw new BusinessException(MessageConstant.CATEGORY_HAS_PRODUCT);
+        }
+        //执行删除
         productCategoryMapper.deleteBatchIds(ids);
+    }
+
+    /**
+     * 编辑分类
+     * @param productCategoryEditDTO
+     */
+    @Override
+    public void editCategory(ProductCategoryEditDTO productCategoryEditDTO) {
+        //参数校验
+        if(productCategoryEditDTO == null || productCategoryEditDTO.getId() == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //判断修改的分类是否存在
+        ProductCategory productCategory = productCategoryMapper.selectById(productCategoryEditDTO.getId());
+        if(productCategory == null) {
+            throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
+        }
+        //判断分类名称是否已存在
+        LambdaQueryWrapper<ProductCategory> lq1 = new LambdaQueryWrapper<>();
+        lq1.eq(ProductCategory::getCategoryName, productCategoryEditDTO.getCategoryName())
+                .ne(ProductCategory::getId, productCategoryEditDTO.getId());
+        if(productCategoryMapper.selectCount(lq1) > 0){
+            throw new BusinessException(MessageConstant.CATEGORY_EXIST);
+        }
+        //判断是否有传进来父级分类
+        if (productCategoryEditDTO.getParentId() != null){
+            //判断父级分类是否存在
+            LambdaQueryWrapper<ProductCategory> lq2 = new LambdaQueryWrapper<>();
+            lq2.eq(ProductCategory::getId, productCategoryEditDTO.getParentId());
+            ProductCategory parentCategory = productCategoryMapper.selectOne(lq2);
+            if(parentCategory == null){
+                throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
+            }
+            //判断新的父级分类是否是子级分类（不能选择子分类作为父级）
+            if (parentCategory.getParentId() != 0L) {
+                throw new BusinessException(MessageConstant.CATEGORY_PARENT_INVALID);
+            }
+            //判断是否将分类设置为自己作为父级
+            if(productCategoryEditDTO.getId().equals(productCategoryEditDTO.getParentId())){
+                throw new BusinessException(MessageConstant.CATEGORY_PARENT_INVALID);
+            }
+            productCategory.setParentId(productCategoryEditDTO.getParentId());
+            if(productCategoryEditDTO.getStatus() != null){
+                productCategory.setStatus(productCategoryEditDTO.getStatus());
+            }
+            productCategory.setCategoryName(productCategoryEditDTO.getCategoryName());
+            productCategoryMapper.updateById(productCategory);
+        }
+        //没有则说明修改为父级分类
+        else{
+            //判断该分类是否有子分类，如果有则不允许改为父级分类
+            LambdaQueryWrapper<ProductCategory> lq3 = new LambdaQueryWrapper<>();
+            lq3.eq(ProductCategory::getParentId, productCategoryEditDTO.getId());
+            long count = productCategoryMapper.selectCount(lq3);
+            if(count > 0){
+                throw new BusinessException(MessageConstant.CATEGORY_HAS_CHILDREN);
+            }
+            productCategory.setParentId(0L);
+            if(productCategoryEditDTO.getStatus() != null){
+                productCategory.setStatus(productCategoryEditDTO.getStatus());
+            }
+            productCategory.setCategoryName(productCategoryEditDTO.getCategoryName());
+            productCategoryMapper.updateById(productCategory);
+        }
     }
 }
