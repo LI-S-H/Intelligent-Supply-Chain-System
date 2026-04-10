@@ -3,6 +3,7 @@ package com.Li.service;
 import com.Li.dto.ProductCategoryDTO;
 import com.Li.dto.ProductCategoryEditDTO;
 import com.Li.entity.ProductCategory;
+import com.Li.vo.ProductCategoryShowVo;
 import com.Li.vo.ProductCategoryVo;
 
 import java.util.List;
@@ -26,4 +27,6 @@ public interface ProductCategoryService  {
     void delete(List<Long> ids);
 
     void editCategory(ProductCategoryEditDTO productCategoryEditDTO);
+
+    ProductCategoryShowVo showCategory(Long id);
 }

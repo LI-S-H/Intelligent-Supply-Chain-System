@@ -9,6 +9,7 @@ import com.Li.exception.BusinessException;
 import com.Li.mapper.ProductCategoryMapper;
 import com.Li.mapper.ProductMapper;
 import com.Li.service.ProductCategoryService;
+import com.Li.vo.ProductCategoryShowVo;
 import com.Li.vo.ProductCategoryVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -206,5 +207,35 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
             productCategory.setCategoryName(productCategoryEditDTO.getCategoryName());
             productCategoryMapper.updateById(productCategory);
         }
+    }
+
+    /**
+     * 获取分类详情
+     * @param id
+     * @return
+     */
+    @Override
+    public ProductCategoryShowVo showCategory(Long id) {
+        //参数校验
+        if(id == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+       //查询分类详情
+        ProductCategory productCategory = productCategoryMapper.selectById(id);
+        if(productCategory == null){
+            throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
+        }
+        ProductCategoryShowVo vo = new ProductCategoryShowVo();
+        vo.setId(productCategory.getId());
+        vo.setCategoryName(productCategory.getCategoryName());
+        vo.setStatus(productCategory.getStatus());
+        //查询父级分类名称
+        if(productCategory.getParentId() != 0L){
+            ProductCategory parentCategory = productCategoryMapper.selectById(productCategory.getParentId());
+            if(parentCategory != null){
+                vo.setParentName(parentCategory.getCategoryName());
+            }
+        }
+        return vo;
     }
 }

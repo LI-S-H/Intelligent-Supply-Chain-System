@@ -7,6 +7,7 @@ import com.Li.entity.ProductCategory;
 import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.ProductCategoryService;
+import com.Li.vo.ProductCategoryShowVo;
 import com.Li.vo.ProductCategoryVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,10 +82,29 @@ public class ProductCategoryController {
         return Result.success();
     }
 
+    /**
+     * 修改分类
+     *
+     * @param productCategoryEditDTO
+     * @return
+     */
     @PutMapping("/edit")
     public Result editCategory(@RequestBody ProductCategoryEditDTO productCategoryEditDTO) {
         log.info("修改分类参数：{}", productCategoryEditDTO);
         productCategoryService.editCategory(productCategoryEditDTO);
         return Result.success();
+    }
+
+    /**
+     * 获取分类详情
+     *
+     * @param id
+     * @return
+     */
+    @GetMapping("/show")
+    public Result<ProductCategoryShowVo> showCategory(@RequestParam Long id) {
+        log.info("获取分类详情参数：{}", id);
+        ProductCategoryShowVo vo = productCategoryService.showCategory(id);
+        return Result.success(vo);
     }
 }
