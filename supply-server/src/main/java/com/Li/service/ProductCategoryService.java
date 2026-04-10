@@ -1,6 +1,7 @@
 package com.Li.service;
 
 import com.Li.dto.ProductCategoryDTO;
+import com.Li.entity.ProductCategory;
 import com.Li.vo.ProductCategoryVo;
 
 import java.util.List;
@@ -18,4 +19,6 @@ public interface ProductCategoryService  {
     List<ProductCategoryVo> pageParentCategory(ProductCategoryDTO productCategoryDTO);
 
     List<ProductCategoryVo> pageSonCategory(ProductCategoryDTO productCategoryDTO);
+
+    void addCategory(ProductCategory productCategory);
 }

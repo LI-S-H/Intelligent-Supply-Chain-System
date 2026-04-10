@@ -5,14 +5,12 @@ import org.apache.ibatis.reflection.MetaObject;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 @Component
 public class MybatisObjectHandler implements MetaObjectHandler {
 
     private static final String CREATE_TIME = "createTime";
     private static final String UPDATE_TIME = "updateTime";
-    private static final String DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
 
     /**
      * 插入数据时，填充创建时间和更新时间
@@ -20,9 +18,9 @@ public class MybatisObjectHandler implements MetaObjectHandler {
      */
     @Override
     public void insertFill(MetaObject metaObject) {
-        String currentTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DATE_FORMAT));
-        this.strictInsertFill(metaObject, CREATE_TIME, String.class, currentTime);
-        this.strictInsertFill(metaObject, UPDATE_TIME, String.class, currentTime);
+        LocalDateTime now = LocalDateTime.now();
+        this.strictInsertFill(metaObject, CREATE_TIME, LocalDateTime.class, now);
+        this.strictInsertFill(metaObject, UPDATE_TIME, LocalDateTime.class, now);
     }
 
     /**
@@ -31,7 +29,7 @@ public class MybatisObjectHandler implements MetaObjectHandler {
      */
     @Override
     public void updateFill(MetaObject metaObject) {
-        String currentTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern(DATE_FORMAT));
-        this.strictUpdateFill(metaObject, UPDATE_TIME, String.class, currentTime);
+        LocalDateTime now = LocalDateTime.now();
+        this.strictUpdateFill(metaObject, UPDATE_TIME, LocalDateTime.class, now);
     }
 }

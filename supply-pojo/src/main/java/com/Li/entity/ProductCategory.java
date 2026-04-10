@@ -27,5 +27,5 @@ public class ProductCategory implements Serializable {
     @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;//修改时间
-    private Integer delFlag;//删除状态,0-正常,1-删除
+    private String delFlag;//删除状态,0-正常,1-删除
 }

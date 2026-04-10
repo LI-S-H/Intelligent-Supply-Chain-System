@@ -10,6 +10,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
+import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
@@ -32,11 +33,9 @@ public class ProductInfo implements Serializable {
     private Integer status;//状态,0-禁用,1-启用
     //插入时自动填充字段
     @TableField(fill = FieldFill.INSERT)
-    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private String createTime;//创建时间
+    private LocalDateTime createTime;//创建时间
     @TableField(fill = FieldFill.INSERT_UPDATE)
-    @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private String updateTime;//修改时间
+    private LocalDateTime updateTime;//修改时间
     private Long categoryId;//分类id
     private Integer delFlag;//删除状态,0-正常,1-删除
 }

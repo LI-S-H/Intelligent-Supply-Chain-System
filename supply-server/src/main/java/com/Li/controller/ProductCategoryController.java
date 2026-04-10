@@ -2,16 +2,14 @@ package com.Li.controller;
 
 
 import com.Li.dto.ProductCategoryDTO;
+import com.Li.entity.ProductCategory;
 import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.ProductCategoryService;
 import com.Li.vo.ProductCategoryVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -55,5 +53,12 @@ public class ProductCategoryController {
         List<ProductCategoryVo> list =productCategoryService.pageSonCategory(productCategoryDTO);
         return Result.success(new ArrayResult(list));
      }
+
+    @PostMapping("/add")
+    public Result addCategory(@RequestBody ProductCategory productCategory) {
+        log.info("添加分类参数：{}", productCategory);
+        productCategoryService.addCategory(productCategory);
+        return Result.success();
+    }
 
 }

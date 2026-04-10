@@ -65,6 +65,13 @@ public class ProductServiceImpl  implements ProductService {
         if(productInfoDTO == null){
             throw new BusinessException(MessageConstant.PARAM_NULL);
         }
+        //判断商品是否存在
+        if(productInfoDTO.getProductCode()!= null){
+            ProductInfo productInfo = productMapper.selectOne(new LambdaQueryWrapper<ProductInfo>().eq(ProductInfo::getProductCode, productInfoDTO.getProductCode()));
+            if(productInfo != null){
+                throw new BusinessException(MessageConstant.PRODUCT_EXIST);
+            }
+        }
         //将DTO对象转换为实体对象
         ProductInfo productInfo = new ProductInfo();
         BeanUtils.copyProperties(productInfoDTO,productInfo);

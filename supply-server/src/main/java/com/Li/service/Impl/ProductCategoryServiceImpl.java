@@ -77,4 +77,31 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
         List<ProductCategoryVo> array = productCategoryMapper.pageSonCategory(productCategoryDTO.getCategoryName());
         return array;
     }
+
+    /**
+     * 添加分类
+     *
+     * @param productCategory
+     */
+    @Override
+    public void addCategory(ProductCategory productCategory) {
+        //参数校验
+        if(productCategory == null || productCategory.getCategoryName() == null) {
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //判断分类名称是否已存在
+        LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
+        lq.eq(ProductCategory::getCategoryName, productCategory.getCategoryName());
+        if(productCategoryMapper.selectCount(lq) > 0){
+            throw new BusinessException(MessageConstant.CATEGORY_EXIST);
+        }
+        //判断是不是父级分类
+        if(productCategory.getParentId() == null){
+            productCategory.setParentId(0L);
+            //默认为禁用状态
+            productCategory.setStatus(0);
+        }
+        //执行添加
+        productCategoryMapper.insert(productCategory);
+    }
 }
