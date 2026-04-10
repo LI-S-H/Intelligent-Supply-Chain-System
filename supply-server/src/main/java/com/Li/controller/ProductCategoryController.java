@@ -54,6 +54,12 @@ public class ProductCategoryController {
         return Result.success(new ArrayResult(list));
      }
 
+     /**
+     * 添加分类
+     *
+     * @param productCategory
+     * @return
+     */
     @PostMapping("/add")
     public Result addCategory(@RequestBody ProductCategory productCategory) {
         log.info("添加分类参数：{}", productCategory);
@@ -61,4 +67,16 @@ public class ProductCategoryController {
         return Result.success();
     }
 
+    /**
+     * 删除分类
+     *
+     * @param ids
+     * @return
+     */
+    @DeleteMapping("/delete")
+    public Result deleteCategory(@RequestParam List<Long> ids) {
+        log.info("删除分类参数：{}", ids);
+        productCategoryService.delete(ids);
+        return Result.success();
+    }
 }

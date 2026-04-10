@@ -104,4 +104,17 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
         //执行添加
         productCategoryMapper.insert(productCategory);
     }
+
+    /**
+     * 删除分类
+     *
+     * @param ids
+     */
+    @Override
+    public void delete(List<Long> ids) {
+        if(ids == null || ids.isEmpty()){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        productCategoryMapper.deleteBatchIds(ids);
+    }
 }

@@ -21,4 +21,6 @@ public interface ProductCategoryService  {
     List<ProductCategoryVo> pageSonCategory(ProductCategoryDTO productCategoryDTO);
 
     void addCategory(ProductCategory productCategory);
+
+    void delete(List<Long> ids);
 }
