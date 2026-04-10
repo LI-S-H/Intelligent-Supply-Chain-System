@@ -9,6 +9,7 @@ import com.Li.service.ProductCategoryService;
 import com.Li.vo.ProductCategoryVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.pagehelper.PageHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -56,6 +57,24 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
             vo.setUpdateTime(item.getUpdateTime());
             return vo;
         }).toList();
+        return array;
+    }
+
+    /**
+     * 获取子级分类
+     *
+     * @param productCategoryDTO
+     * @return
+     */
+    @Override
+    public List<ProductCategoryVo> pageSonCategory(ProductCategoryDTO productCategoryDTO) {
+        //参数校验
+        if(productCategoryDTO == null|| productCategoryDTO.getPage() == null || productCategoryDTO.getPageSize() == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //配置查询条件和分页参数
+        PageHelper.startPage(productCategoryDTO.getPage(),productCategoryDTO.getPageSize());
+        List<ProductCategoryVo> array = productCategoryMapper.pageSonCategory(productCategoryDTO.getCategoryName());
         return array;
     }
 }

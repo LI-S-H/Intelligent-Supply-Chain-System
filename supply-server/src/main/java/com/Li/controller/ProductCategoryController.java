@@ -38,9 +38,22 @@ public class ProductCategoryController {
      */
     @GetMapping("/page/parent")
     public Result<ArrayResult> pageParentCategory(ProductCategoryDTO productCategoryDTO) {
-        log.info("请求参数：{}", productCategoryDTO);
+        log.info("父分类查询参数：{}", productCategoryDTO);
         List<ProductCategoryVo> list =productCategoryService.pageParentCategory(productCategoryDTO);
         return Result.success(new ArrayResult(list));
     }
+
+    /**
+     * 分页查询子级分类
+     *
+     * @param productCategoryDTO
+     * @return
+     */
+    @GetMapping("/page/son")
+    public Result<ArrayResult> pageSonCategory(ProductCategoryDTO productCategoryDTO) {
+        log.info("子分类查询参数：{}", productCategoryDTO);
+        List<ProductCategoryVo> list =productCategoryService.pageSonCategory(productCategoryDTO);
+        return Result.success(new ArrayResult(list));
+     }
 
 }
