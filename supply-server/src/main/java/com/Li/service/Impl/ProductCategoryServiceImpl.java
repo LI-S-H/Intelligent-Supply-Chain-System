@@ -1,0 +1,55 @@
+package com.Li.service.Impl;
+
+import com.Li.dto.ProductCategoryDTO;
+import com.Li.entity.ProductCategory;
+import com.Li.mapper.ProductCategoryMapper;
+import com.Li.service.ProductCategoryService;
+import com.Li.vo.ProductCategoryVo;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * <p>
+ * 商品分类表 服务实现类
+ * </p>
+ *
+ * @author Li
+ * @since 2026-04-10
+ */
+@Service
+public class ProductCategoryServiceImpl implements ProductCategoryService {
+    @Autowired
+    private ProductCategoryMapper productCategoryMapper;
+
+    /**
+     * 获取父级分类
+     *
+     * @param productCategoryDTO
+     * @return
+     */
+    @Override
+    public List<ProductCategoryVo> pageParentCategory(ProductCategoryDTO productCategoryDTO) {
+        //配置查询条件和分页参数
+        LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
+        Page<ProductCategory> page = new Page<>(productCategoryDTO.getPage(), productCategoryDTO.getPageSize());
+        lq.eq(ProductCategory::getParentId, 0)
+                .like(null != productCategoryDTO.getCategoryName(),ProductCategory::getCategoryName, productCategoryDTO.getCategoryName())
+                .orderByDesc(ProductCategory::getUpdateTime);
+        //执行查询
+        Page<ProductCategory> pageData = productCategoryMapper.selectPage(page, lq);
+        //转换为VO对象
+        List<ProductCategoryVo> array = pageData.getRecords().stream().map(item -> {
+            ProductCategoryVo vo = new ProductCategoryVo();
+            vo.setId(item.getId());
+            vo.setCategoryName(item.getCategoryName());
+            vo.setStatus(item.getStatus());
+            vo.setUpdateTime(item.getUpdateTime());
+            return vo;
+        }).toList();
+        return array;
+    }
+}

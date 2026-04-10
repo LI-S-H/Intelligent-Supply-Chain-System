@@ -1,0 +1,19 @@
+package com.Li.service;
+
+import com.Li.dto.ProductCategoryDTO;
+import com.Li.vo.ProductCategoryVo;
+
+import java.util.List;
+
+/**
+ * <p>
+ * 商品分类表 服务类
+ * </p>
+ *
+ * @author Li
+ * @since 2026-04-10
+ */
+public interface ProductCategoryService  {
+
+    List<ProductCategoryVo> pageParentCategory(ProductCategoryDTO productCategoryDTO);
+}

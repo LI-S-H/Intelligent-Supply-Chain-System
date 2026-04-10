@@ -1,0 +1,46 @@
+package com.Li.controller;
+
+
+import com.Li.dto.ProductCategoryDTO;
+import com.Li.result.ArrayResult;
+import com.Li.result.Result;
+import com.Li.service.ProductCategoryService;
+import com.Li.vo.ProductCategoryVo;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/**
+ * <p>
+ * 商品分类表 前端控制器
+ * </p>
+ *
+ * @author Li
+ * @since 2026-04-10
+ */
+@RestController
+@RequestMapping("/category")
+@Slf4j
+public class ProductCategoryController {
+    @Autowired
+    private ProductCategoryService productCategoryService;
+
+    /**
+     * 分页查询父级分类
+     *
+     * @param productCategoryDTO
+     * @return
+     */
+    @GetMapping("/page/parent")
+    public Result<ArrayResult> pageParentCategory(ProductCategoryDTO productCategoryDTO) {
+        log.info("请求参数：{}", productCategoryDTO);
+        List<ProductCategoryVo> list =productCategoryService.pageParentCategory(productCategoryDTO);
+        return Result.success(new ArrayResult(list));
+    }
+
+}
