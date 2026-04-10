@@ -13,7 +13,6 @@ import com.Li.vo.CategoryListVo;
 import com.Li.vo.ProductInfoPageVo;
 import com.Li.vo.ProductInfoVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -96,7 +95,7 @@ public class ProductServiceImpl  implements ProductService {
 
         //查询商品分类信息
         ProductCategory productCategory = productCategoryMapper.selectById(productInfo.getCategoryId());
-        if(productCategory== null){
+        if(productCategory == null){
             throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
         }
         //判断是否为父级分类
@@ -134,7 +133,7 @@ public class ProductServiceImpl  implements ProductService {
     public List<CategoryListVo> parentCategoryList() {
         LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
         //查询父级分类列表
-        lq.select(ProductCategory::getId,ProductCategory::getCategoryName)
+        lq.select(ProductCategory::getId, ProductCategory::getCategoryName)
           .eq(ProductCategory::getParentId,0L);
         List<ProductCategory> categoryList = productCategoryMapper.selectList(lq);
         //封装数据
@@ -177,7 +176,7 @@ public class ProductServiceImpl  implements ProductService {
         LambdaQueryWrapper<ProductCategory> lq = new LambdaQueryWrapper<>();
         //查询子分类列表
         lq.ne(ProductCategory::getParentId,0L)
-                .select(ProductCategory::getId,ProductCategory::getCategoryName);
+                .select(ProductCategory::getId, ProductCategory::getCategoryName);
         List<ProductCategory> categoryList = productCategoryMapper.selectList(lq);
         //封装数据
         List<CategoryListVo> array = categoryList.stream().map(item -> {
@@ -204,15 +203,15 @@ public class ProductServiceImpl  implements ProductService {
         //查询子分类信息
         lq1.eq(ProductCategory::getId,id);
         ProductCategory productCategory = productCategoryMapper.selectOne(lq1);
-        if(productCategory== null){
+        if(productCategory == null){
             throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
         }
         //查询父级分类信息
         LambdaQueryWrapper<ProductCategory> lq2 = new LambdaQueryWrapper<>();
-        lq2.eq(ProductCategory::getId,productCategory.getParentId())
-                .select(ProductCategory::getId,ProductCategory::getCategoryName);
+        lq2.eq(ProductCategory::getId, productCategory.getParentId())
+                .select(ProductCategory::getId, ProductCategory::getCategoryName);
         ProductCategory parentProductCategory = productCategoryMapper.selectOne(lq2);
-        if(parentProductCategory== null){
+        if(parentProductCategory == null){
             throw new BusinessException(MessageConstant.PARENT_CATEGORY_NOT_EXIST);
         }
         //封装数据

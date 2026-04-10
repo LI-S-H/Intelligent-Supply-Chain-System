@@ -4,12 +4,15 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ProductInfoVo {
+public class ProductInfoVo implements Serializable {
+    private final static long serialVersionUID = 1L;
+
     private String productName;//商品名称
     private String productCode;//商品编码
     private String categoryName;//分类名称

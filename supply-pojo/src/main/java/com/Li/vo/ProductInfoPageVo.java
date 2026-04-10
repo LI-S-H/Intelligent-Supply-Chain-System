@@ -4,10 +4,14 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ProductInfoPageVo {
+public class ProductInfoPageVo implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private Long id;//商品id
     private String productCode;//商品编码
     private String productName;//商品名称
