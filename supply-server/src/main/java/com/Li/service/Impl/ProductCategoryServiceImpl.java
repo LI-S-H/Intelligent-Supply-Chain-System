@@ -1,6 +1,7 @@
 package com.Li.service.Impl;
 
 import com.Li.constant.MessageConstant;
+import com.Li.constant.StatusConstant;
 import com.Li.dto.ProductCategoryDTO;
 import com.Li.dto.ProductCategoryEditDTO;
 import com.Li.entity.ProductCategory;
@@ -167,7 +168,7 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
         if(productCategoryMapper.selectCount(lq1) > 0){
             throw new BusinessException(MessageConstant.CATEGORY_EXIST);
         }
-        //判断是否有传进来父级分类
+        //有传进来父级分类
         if (productCategoryEditDTO.getParentId() != null){
             //判断父级分类是否存在
             LambdaQueryWrapper<ProductCategory> lq2 = new LambdaQueryWrapper<>();
@@ -186,7 +187,42 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
             }
             productCategory.setParentId(productCategoryEditDTO.getParentId());
             if(productCategoryEditDTO.getStatus() != null){
-                productCategory.setStatus(productCategoryEditDTO.getStatus());
+                // 校验状态值的合法性
+                if(productCategoryEditDTO.getStatus() != StatusConstant.DISABLE 
+                    && productCategoryEditDTO.getStatus() != StatusConstant.ENABLE){
+                    throw new BusinessException(MessageConstant.STATUE_INVALID);
+                }
+                
+                //判断是否是修改为禁用状态，如果是则判断是否有启用状态的子分类，如果有则不允许修改为禁用状态
+                if(productCategoryEditDTO.getStatus() == StatusConstant.DISABLE){
+                    LambdaQueryWrapper<ProductCategory> lq4 = new LambdaQueryWrapper<>();
+                    lq4.eq(ProductCategory::getParentId, productCategoryEditDTO.getId())
+                            .eq(ProductCategory::getStatus, StatusConstant.ENABLE);
+                    if(productCategoryMapper.selectCount(lq4) > 0){
+                        throw new BusinessException(MessageConstant.CATEGORY_HAS_ENABLE_CHILD);
+                    }
+                    //判断是否有启用状态的商品，如果有则不允许修改为禁用状态
+                    LambdaQueryWrapper<ProductInfo> lq5 = new LambdaQueryWrapper<>();
+                    lq5.eq(ProductInfo::getCategoryId, productCategoryEditDTO.getId())
+                            .eq(ProductInfo::getStatus, StatusConstant.ENABLE);
+                    if(productMapper.selectCount(lq5) > 0){
+                        throw new BusinessException(MessageConstant.CATEGORY_HAS_ENABLE_PRODUCT);
+                    }
+                    //修改状态
+                    productCategory.setStatus(StatusConstant.DISABLE);
+                }
+                else{
+                    // 修改为启用状态时，需要检查父分类是否为禁用状态
+                    if(productCategory.getParentId() != 0L){
+                        LambdaQueryWrapper<ProductCategory> lq6 = new LambdaQueryWrapper<>();
+                        lq6.eq(ProductCategory::getId, productCategory.getParentId())
+                                .eq(ProductCategory::getStatus, StatusConstant.DISABLE);
+                        if(productCategoryMapper.selectCount(lq6) > 0){
+                            throw new BusinessException(MessageConstant.CATEGORY_HAS_DISABLE_PARENT);
+                        }
+                    }
+                    productCategory.setStatus(StatusConstant.ENABLE);
+                }
             }
             productCategory.setCategoryName(productCategoryEditDTO.getCategoryName());
             productCategoryMapper.updateById(productCategory);

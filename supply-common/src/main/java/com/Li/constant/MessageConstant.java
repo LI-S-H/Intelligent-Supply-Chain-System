@@ -13,4 +13,7 @@ public class MessageConstant {
     public static final String PRODUCT_ENABLE = "商品启用中，无法删除";
     public static final String CATEGORY_HAS_SON = "分类有子分类，无法删除";
     public static final String CATEGORY_HAS_PRODUCT = "分类有商品，无法删除";
+    public static final String CATEGORY_HAS_ENABLE_CHILD = "分类有启用的子分类，无法禁用";
+    public static final String CATEGORY_HAS_ENABLE_PRODUCT = "分类有启用的商品，无法禁用";
+    public static final String CATEGORY_HAS_DISABLE_PARENT = "分类有禁用的父分类，无法启用";
 }
