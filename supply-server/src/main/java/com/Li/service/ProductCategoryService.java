@@ -29,4 +29,6 @@ public interface ProductCategoryService  {
     void editCategory(ProductCategoryEditDTO productCategoryEditDTO);
 
     ProductCategoryShowVo showCategory(Long id);
+
+    void changeStatus(Long id, Integer status);
 }

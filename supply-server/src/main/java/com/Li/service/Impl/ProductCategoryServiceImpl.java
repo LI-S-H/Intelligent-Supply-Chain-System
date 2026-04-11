@@ -274,4 +274,76 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
         }
         return vo;
     }
+
+    /**
+     * 修改分类状态
+     * @param id
+     * @param status
+     */
+    @Override
+    public void changeStatus(Long id, Integer status) {
+        if(id == null || status == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //判断分类是否存在
+        ProductCategory productCategory = productCategoryMapper.selectById(id);
+        if(productCategory == null){
+            throw new BusinessException(MessageConstant.CATEGORY_NOT_EXIST);
+        }
+        //判断状态值是否合法
+        if(status != StatusConstant.DISABLE && status != StatusConstant.ENABLE){
+            throw new BusinessException(MessageConstant.STATUE_INVALID);
+        }
+        //是父级分类
+        if(productCategory.getParentId() == 0L){
+            if(status == StatusConstant.DISABLE){
+                //判断该分类是否有启用的子分类，如果有则不允许修改禁用状态
+                LambdaQueryWrapper<ProductCategory> lq1 = new LambdaQueryWrapper<>();
+                lq1.eq(ProductCategory::getParentId, id)
+                        .eq(ProductCategory::getStatus, StatusConstant.ENABLE);
+                if(productCategoryMapper.selectCount(lq1) > 0) {
+                    throw new BusinessException(MessageConstant.CATEGORY_HAS_ENABLE_CHILD);
+                }
+                //判断该分类是否有启用的商品，如果有则不允许修改禁用状态
+                LambdaQueryWrapper<ProductInfo> lq2 = new LambdaQueryWrapper<>();
+                lq2.eq(ProductInfo::getCategoryId, id)
+                        .eq(ProductInfo::getStatus, StatusConstant.ENABLE);
+                if(productMapper.selectCount(lq2) > 0){
+                    throw new BusinessException(MessageConstant.CATEGORY_HAS_ENABLE_PRODUCT);
+                }
+                //修改状态
+                productCategory.setStatus(status);
+            }else {
+                //修改为启用状态
+                productCategory.setStatus(status);
+            }
+        }
+        //是子级分类
+        else{
+            //修改为禁用状态时
+            if(status == StatusConstant.DISABLE){
+                //判断该分类是否有启用的商品，如果有则不允许修改为禁用状态
+                LambdaQueryWrapper<ProductInfo> lq3 = new LambdaQueryWrapper<>();
+                lq3.eq(ProductInfo::getCategoryId, id)
+                        .eq(ProductInfo::getStatus, StatusConstant.ENABLE);
+                if(productMapper.selectCount(lq3) > 0){
+                    throw new BusinessException(MessageConstant.CATEGORY_HAS_ENABLE_PRODUCT);
+                }
+                //修改状态
+                productCategory.setStatus(status);
+            }
+            //修改为启用状态时，需要检查父分类是否为禁用状态
+            else{
+                LambdaQueryWrapper<ProductCategory> lq4 = new LambdaQueryWrapper<>();
+                lq4.eq(ProductCategory::getId, productCategory.getParentId())
+                        .eq(ProductCategory::getStatus, StatusConstant.DISABLE);
+                if(productCategoryMapper.selectCount(lq4) > 0){
+                    throw new BusinessException(MessageConstant.CATEGORY_HAS_DISABLE_PARENT);
+                }
+                productCategory.setStatus(status);
+            }
+        }
+        //修改状态
+        productCategoryMapper.updateById(productCategory);
+    }
 }

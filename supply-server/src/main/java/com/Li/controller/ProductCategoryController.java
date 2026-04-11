@@ -107,4 +107,12 @@ public class ProductCategoryController {
         ProductCategoryShowVo vo = productCategoryService.showCategory(id);
         return Result.success(vo);
     }
+
+    @GetMapping("/status/{status}")
+    public Result changeStatus(@RequestParam Long id,@PathVariable Integer status) {
+        log.info("修改分类状态为：{}", status);
+        log.info("修改分类的id为：{}", id);
+        productCategoryService.changeStatus(id,status);
+        return Result.success();
+    }
 }
