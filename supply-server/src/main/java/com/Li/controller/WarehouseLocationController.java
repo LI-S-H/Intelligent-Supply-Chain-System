@@ -51,4 +51,26 @@ public class WarehouseLocationController {
         return Result.success(MessageConstant.ADD_SUCCESS);
     }
 
+    /**
+     * 修改仓库位置信息
+     * @param warehouseLocation
+     */
+    @PutMapping("/edit")
+    public Result edit(@RequestBody WarehouseLocation warehouseLocation) {
+        log.info("修改仓库位置信息,{}",warehouseLocation);
+        warehouseLocationService.edit(warehouseLocation);
+        return Result.success(MessageConstant.EDIT_SUCCESS);
+    }
+
+    /**
+     * 删除仓库位置信息
+     * @param ids
+     * @return
+     */
+    @DeleteMapping("/delete")
+    public Result delete(@RequestParam List< Long> ids) {
+        log.info("删除仓库位置信息,{}",ids);
+        warehouseLocationService.delete(ids);
+        return Result.success(MessageConstant.DELETE_SUCCESS);
+    }
 }

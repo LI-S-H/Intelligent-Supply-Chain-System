@@ -93,4 +93,34 @@ public class WarehouseLocationServiceImpl implements WarehouseLocationService {
         //添加库位信息
         warehouseLocationMapper.insert(warehouseLocation);
     }
+
+    /**
+     * 修改仓库位置信息
+     * @param warehouseLocation
+     */
+    @Override
+    public void edit(WarehouseLocation warehouseLocation) {
+        //参数验证
+        if(warehouseLocation == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //更新库位信息
+        warehouseLocationMapper.updateById(warehouseLocation);
+    }
+
+    /**
+     * 删除仓库位置信息
+     * @param ids
+     */
+    @Override
+    public void delete(List<Long> ids) {
+        //参数验证
+        if(ids == null || ids.isEmpty()){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //删除库位信息
+        warehouseLocationMapper.deleteBatchIds(ids);
+    }
+
+
 }

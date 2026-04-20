@@ -19,4 +19,8 @@ public interface WarehouseLocationService  {
     List<WarehouseLocationPageVo> page(WarehouseLocationPageDTO pageDTO);
 
     void add(WarehouseLocation warehouseLocation);
+
+    void edit(WarehouseLocation warehouseLocation);
+
+    void delete(List<Long> ids);
 }
