@@ -1,0 +1,19 @@
+package com.Li.service;
+
+import com.Li.dto.WarehouseInfoPageDTO;
+import com.Li.vo.WarehouseInfoPageVo;
+
+import java.util.List;
+
+/**
+ * <p>
+ *  服务类
+ * </p>
+ *
+ * @author Li
+ * @since 2026-04-20
+ */
+public interface WarehouseInfoService {
+
+    List<WarehouseInfoPageVo> page(WarehouseInfoPageDTO pageDTO);
+}

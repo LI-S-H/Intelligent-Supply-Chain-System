@@ -31,6 +31,7 @@
         <poi>3.16</poi>
         <knife4j>2.0.9</knife4j>
         <mybatis.plus>3.5.1</mybatis.plus>
+        <hutool>5.8.27</hutool>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -122,6 +123,12 @@
                 <groupId>com.github.xiaoymin</groupId>
                 <artifactId>knife4j-spring-boot-starter</artifactId>
                 <version>${knife4j}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

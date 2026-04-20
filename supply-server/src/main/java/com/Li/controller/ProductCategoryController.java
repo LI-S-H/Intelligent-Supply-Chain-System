@@ -108,6 +108,13 @@ public class ProductCategoryController {
         return Result.success(vo);
     }
 
+    /**
+     * 修改分类状态
+     *
+     * @param id
+     * @param status
+     * @return
+     */
     @PutMapping("/status/{status}")
     public Result changeStatus(@RequestParam Long id,@PathVariable Integer status) {
         log.info("修改分类状态为：{}", status);

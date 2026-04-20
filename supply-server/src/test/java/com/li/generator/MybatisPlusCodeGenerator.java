@@ -16,7 +16,7 @@ public class MybatisPlusCodeGenerator {
     private static final String USERNAME = "root";
     private static final String PASSWORD = "123456";
 
-    private static final String TABLE_NAME = "product_category";
+    private static final String TABLE_NAME = "warehouse_info";
     private static final String PACKAGE_NAME = "com.Li";
 
     private static final String PROJECT_PATH = "E:/Projects/Supply Chain/Intelligent Supply Chain System";

@@ -1,0 +1,46 @@
+package com.Li.controller;
+
+
+import com.Li.dto.WarehouseInfoPageDTO;
+import com.Li.result.ArrayResult;
+import com.Li.result.Result;
+import com.Li.service.WarehouseInfoService;
+import com.Li.vo.WarehouseInfoPageVo;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/**
+ * <p>
+ *  前端控制器
+ * </p>
+ *
+ * @author Li
+ * @since 2026-04-20
+ */
+@RestController
+@RequestMapping("/warehouse/info")
+@Slf4j
+public class WarehouseInfoController {
+    @Autowired
+    private WarehouseInfoService warehouseInfoService;
+
+    /**
+     * 分页查询仓库信息
+     * @param pageDTO
+     * @return
+     */
+    @GetMapping("/page")
+    public Result<ArrayResult> page(WarehouseInfoPageDTO pageDTO) {
+        log.info("分页查询仓库信息,{}",pageDTO);
+        List<WarehouseInfoPageVo> vo = warehouseInfoService.page(pageDTO);
+        return Result.success(new ArrayResult(vo));
+    }
+}
