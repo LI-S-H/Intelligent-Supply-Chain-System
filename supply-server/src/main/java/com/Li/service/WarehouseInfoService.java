@@ -20,4 +20,6 @@ public interface WarehouseInfoService {
 
     void add(WarehouseInfo warehouseInfo);
 
+    void edit(WarehouseInfo warehouseInfo);
+
 }

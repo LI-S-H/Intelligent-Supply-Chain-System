@@ -23,4 +23,5 @@ public class MessageConstant {
     public static final Object ADD_SUCCESS = "添加成功";
     public static final Object EDIT_SUCCESS = "编辑成功";
     public static final Object DELETE_SUCCESS = "删除成功";
+    public static final String WAREHOUSE_ID_NULL = "ID不能为空";
 }

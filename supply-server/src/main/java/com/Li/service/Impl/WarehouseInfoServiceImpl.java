@@ -8,6 +8,7 @@ import com.Li.mapper.WarehouseInfoMapper;
 import com.Li.service.WarehouseInfoService;
 import com.Li.vo.WarehouseInfoPageVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,5 +82,35 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
         //新增
         //TODO:还未增加用户表, 这里先写死1
         warehouseInfoMapper.insert(warehouseInfo);
+    }
+
+    /**
+     * 修改仓库信息
+     *
+     * @param warehouseInfo
+     */
+    @Override
+    public void edit(WarehouseInfo warehouseInfo) {
+        //参数校验
+        if (null == warehouseInfo) {
+            throw new IllegalArgumentException(MessageConstant.PARAM_NULL);
+        }
+        if (null == warehouseInfo.getId()) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_ID_NULL);
+        }
+        if (StrUtil.isBlank(warehouseInfo.getWarehouseName())) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_NAME_NULL);
+        }
+        if (null == warehouseInfo.getAddress() || warehouseInfo.getAddress().isEmpty()) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_ADDRESS_NULL);
+        }
+        if (null == warehouseInfo.getManagerId()) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_MANAGER_ID_NULL);
+        }
+        if (null == warehouseInfo.getCapacity()) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_CAPACITY_NULL);
+        }
+        //修改
+        warehouseInfoMapper.updateById(warehouseInfo);
     }
 }

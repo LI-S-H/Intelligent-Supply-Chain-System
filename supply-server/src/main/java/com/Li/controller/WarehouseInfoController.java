@@ -55,4 +55,15 @@ public class WarehouseInfoController {
         return Result.success(MessageConstant.ADD_SUCCESS);
     }
 
+    /**
+     * 编辑仓库信息
+      * @param warehouseInfo
+     */
+    @PutMapping("/edit")
+    public Result edit(@RequestBody WarehouseInfo warehouseInfo) {
+        log.info("编辑仓库信息,{}",warehouseInfo);
+        warehouseInfoService.edit(warehouseInfo);
+        return Result.success(MessageConstant.EDIT_SUCCESS);
+    }
+
 }
