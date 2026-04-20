@@ -3,6 +3,7 @@ package com.Li.service;
 import com.Li.dto.WarehouseLocationPageDTO;
 import com.Li.entity.WarehouseLocation;
 import com.Li.vo.WarehouseLocationPageVo;
+import com.Li.vo.WarehouseLocationShowVo;
 
 import java.util.List;
 
@@ -23,4 +24,6 @@ public interface WarehouseLocationService  {
     void edit(WarehouseLocation warehouseLocation);
 
     void delete(List<Long> ids);
+
+    WarehouseLocationShowVo show(Long id);
 }

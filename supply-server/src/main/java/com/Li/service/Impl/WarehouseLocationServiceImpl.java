@@ -10,6 +10,7 @@ import com.Li.mapper.WarehouseLocationMapper;
 import com.Li.service.ProductCategoryService;
 import com.Li.service.WarehouseLocationService;
 import com.Li.vo.WarehouseLocationPageVo;
+import com.Li.vo.WarehouseLocationShowVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.BeanUtils;
@@ -120,6 +121,28 @@ public class WarehouseLocationServiceImpl implements WarehouseLocationService {
         }
         //删除库位信息
         warehouseLocationMapper.deleteBatchIds(ids);
+    }
+
+    /**
+     * 根据id查询库位信息
+     * @param id
+     * @return
+     */
+    @Override
+    public WarehouseLocationShowVo show(Long id) {
+        //参数验证
+        if(id == null){
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //查询库位信息
+        WarehouseLocation location = warehouseLocationMapper.selectById(id);
+        if(location == null){
+            throw new BusinessException(MessageConstant.WAREHOUSE_LOCATION_NOT_FOUND);
+        }
+        //封装返回结果
+        WarehouseLocationShowVo vo = new WarehouseLocationShowVo();
+        BeanUtils.copyProperties(location, vo);
+        return vo;
     }
 
 

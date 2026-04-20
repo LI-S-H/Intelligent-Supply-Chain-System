@@ -27,4 +27,5 @@ public class MessageConstant {
     public static final String WAREHOUSE_STATUS_ERROR = "仓库为禁用，无法删除";
     public static final String WAREHOUSE_NOT_FOUND = "仓库不存在";
     public static final String WAREHOUSE_LOCATION_CAPACITY_EXCEED = "添加后的容量超过仓库总容量，无法添加新的库位";
+    public static final String WAREHOUSE_LOCATION_NOT_FOUND = "仓库位置不存在";
 }

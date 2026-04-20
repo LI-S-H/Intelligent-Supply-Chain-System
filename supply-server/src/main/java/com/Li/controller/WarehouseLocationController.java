@@ -8,6 +8,7 @@ import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.WarehouseLocationService;
 import com.Li.vo.WarehouseLocationPageVo;
+import com.Li.vo.WarehouseLocationShowVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -72,5 +73,17 @@ public class WarehouseLocationController {
         log.info("删除仓库位置信息,{}",ids);
         warehouseLocationService.delete(ids);
         return Result.success(MessageConstant.DELETE_SUCCESS);
+    }
+
+    /**
+     * 根据id查询库位信息
+     * @param id
+     * @return
+     */
+    @GetMapping("/show")
+    public Result<WarehouseLocationShowVo> show(Long id) {
+        log.info("查询单个仓库位置信息,{}",id);
+        WarehouseLocationShowVo vo = warehouseLocationService.show(id);
+        return Result.success(vo);
     }
 }
