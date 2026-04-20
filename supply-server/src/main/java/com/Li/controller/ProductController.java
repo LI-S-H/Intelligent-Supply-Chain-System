@@ -1,5 +1,6 @@
 package com.Li.controller;
 
+import com.Li.constant.MessageConstant;
 import com.Li.dto.ProductInfoDTO;
 import com.Li.dto.ProductInfoPageDTO;
 import com.Li.result.ArrayResult;
@@ -44,7 +45,7 @@ public class ProductController {
     public Result delete(@RequestParam List<Long> ids){
         log.info("根据ids批量删除商品，参数：{}",ids);
         productService.delete(ids);
-        return Result.success();
+        return Result.success(MessageConstant.DELETE_SUCCESS);
     }
 
     /**
@@ -56,7 +57,7 @@ public class ProductController {
     public Result add(@RequestBody ProductInfoDTO productInfoDTO){
         log.info("添加商品，参数：{}", productInfoDTO);
         productService.add(productInfoDTO);
-        return Result.success();
+        return Result.success(MessageConstant.ADD_SUCCESS);
      }
 
      /**
@@ -80,7 +81,7 @@ public class ProductController {
     public Result edit(@RequestBody ProductInfoDTO productInfoDTO){
         log.info("编辑商品信息，参数：{}", productInfoDTO);
         productService.edit(productInfoDTO);
-        return Result.success();
+        return Result.success(MessageConstant.EDIT_SUCCESS);
      }
 
      /**

@@ -1,7 +1,9 @@
 package com.Li.controller;
 
 
+import com.Li.constant.MessageConstant;
 import com.Li.dto.WarehouseInfoPageDTO;
+import com.Li.entity.WarehouseInfo;
 import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.WarehouseInfoService;
@@ -10,10 +12,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -43,4 +42,17 @@ public class WarehouseInfoController {
         List<WarehouseInfoPageVo> vo = warehouseInfoService.page(pageDTO);
         return Result.success(new ArrayResult(vo));
     }
+
+    /**
+     * 添加仓库信息
+     * @param warehouseInfo
+     * @return
+     */
+    @PostMapping("/add")
+    public Result add(@RequestBody WarehouseInfo warehouseInfo) {
+        log.info("添加仓库信息,{}",warehouseInfo);
+        warehouseInfoService.add(warehouseInfo);
+        return Result.success(MessageConstant.ADD_SUCCESS);
+    }
+
 }

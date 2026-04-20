@@ -1,6 +1,7 @@
 package com.Li.service;
 
 import com.Li.dto.WarehouseInfoPageDTO;
+import com.Li.entity.WarehouseInfo;
 import com.Li.vo.WarehouseInfoPageVo;
 
 import java.util.List;
@@ -16,4 +17,7 @@ import java.util.List;
 public interface WarehouseInfoService {
 
     List<WarehouseInfoPageVo> page(WarehouseInfoPageDTO pageDTO);
+
+    void add(WarehouseInfo warehouseInfo);
+
 }

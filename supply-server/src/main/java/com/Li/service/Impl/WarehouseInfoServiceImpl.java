@@ -1,5 +1,7 @@
 package com.Li.service.Impl;
 
+import cn.hutool.core.util.StrUtil;
+import com.Li.constant.MessageConstant;
 import com.Li.dto.WarehouseInfoPageDTO;
 import com.Li.entity.WarehouseInfo;
 import com.Li.mapper.WarehouseInfoMapper;
@@ -36,7 +38,7 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
     public List<WarehouseInfoPageVo> page(WarehouseInfoPageDTO pageDTO) {
         //参数校验
         if (pageDTO.getPage() <= 0 || pageDTO.getPageSize() <= 0) {
-            throw new IllegalArgumentException("分页参数错误");
+            throw new IllegalArgumentException(MessageConstant.PARAM_NULL);
         }
         Page<WarehouseInfo> page = new Page<>(pageDTO.getPage(), pageDTO.getPageSize());
         LambdaQueryWrapper<WarehouseInfo> lq = new LambdaQueryWrapper<>();
@@ -51,5 +53,33 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
             return vo;
         }).toList();
         return list;
+    }
+
+    /**
+     * 新增仓库信息
+     *
+     * @param warehouseInfo
+     */
+    @Override
+    public void add(WarehouseInfo warehouseInfo) {
+        //参数校验
+        if (null == warehouseInfo) {
+            throw new IllegalArgumentException(MessageConstant.PARAM_NULL);
+        }
+        if (StrUtil.isBlank(warehouseInfo.getWarehouseName())) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_NAME_NULL);
+        }
+        if (null == warehouseInfo.getAddress() || warehouseInfo.getAddress().isEmpty()) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_ADDRESS_NULL);
+        }
+        if (null == warehouseInfo.getManagerId()) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_MANAGER_ID_NULL);
+        }
+        if (null == warehouseInfo.getCapacity()) {
+            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_CAPACITY_NULL);
+        }
+        //新增
+        //TODO:还未增加用户表, 这里先写死1
+        warehouseInfoMapper.insert(warehouseInfo);
     }
 }

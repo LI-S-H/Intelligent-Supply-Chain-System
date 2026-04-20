@@ -1,6 +1,7 @@
 package com.Li.controller;
 
 
+import com.Li.constant.MessageConstant;
 import com.Li.dto.ProductCategoryDTO;
 import com.Li.dto.ProductCategoryEditDTO;
 import com.Li.entity.ProductCategory;
@@ -79,7 +80,7 @@ public class ProductCategoryController {
     public Result deleteCategory(@RequestParam List<Long> ids) {
         log.info("删除分类参数：{}", ids);
         productCategoryService.delete(ids);
-        return Result.success();
+        return Result.success(MessageConstant.DELETE_SUCCESS);
     }
 
     /**
@@ -92,7 +93,7 @@ public class ProductCategoryController {
     public Result editCategory(@RequestBody ProductCategoryEditDTO productCategoryEditDTO) {
         log.info("修改分类参数：{}", productCategoryEditDTO);
         productCategoryService.editCategory(productCategoryEditDTO);
-        return Result.success();
+        return Result.success(MessageConstant.EDIT_SUCCESS);
     }
 
     /**
@@ -120,6 +121,6 @@ public class ProductCategoryController {
         log.info("修改分类状态为：{}", status);
         log.info("修改分类的id为：{}", id);
         productCategoryService.changeStatus(id,status);
-        return Result.success();
+        return Result.success(MessageConstant.EDIT_SUCCESS);
     }
 }

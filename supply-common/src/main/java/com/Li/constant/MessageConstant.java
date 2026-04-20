@@ -15,5 +15,12 @@ public class MessageConstant {
     public static final String CATEGORY_HAS_PRODUCT = "分类有商品，无法删除";
     public static final String CATEGORY_HAS_ENABLE_CHILD = "分类有启用的子分类，无法禁用";
     public static final String CATEGORY_HAS_ENABLE_PRODUCT = "分类有启用的商品，无法禁用";
-    public static final String CATEGORY_HAS_DISABLE_PARENT = "分类有禁用的父分类，无法启用";
+    public static final String CATEGORY_HAS_DISABLE_PARENT = "分类有禁用的父分类，无法启用";;
+    public static final String WAREHOUSE_NAME_NULL = "仓库名称不能为空";
+    public static final String WAREHOUSE_ADDRESS_NULL = "仓库地址不能为空";
+    public static final String WAREHOUSE_MANAGER_ID_NULL = "仓库管理员ID不能为空";
+    public static final String WAREHOUSE_CAPACITY_NULL = "仓库容量不能为空";
+    public static final Object ADD_SUCCESS = "添加成功";
+    public static final Object EDIT_SUCCESS = "编辑成功";
+    public static final Object DELETE_SUCCESS = "删除成功";
 }
