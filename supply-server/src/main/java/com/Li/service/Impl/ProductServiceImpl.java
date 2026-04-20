@@ -18,6 +18,7 @@ import com.github.pagehelper.PageHelper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -50,7 +51,7 @@ public class ProductServiceImpl  implements ProductService {
      * @param ids
      */
     @Override
-    public void delete(List<Long> ids) {
+    public void delete(@RequestParam List<Long> ids) {
         //参数校验
         if(ids== null || ids.isEmpty()){
             throw new BusinessException(MessageConstant.PARAM_NULL);

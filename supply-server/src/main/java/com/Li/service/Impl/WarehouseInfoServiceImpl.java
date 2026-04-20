@@ -4,6 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.Li.constant.MessageConstant;
 import com.Li.dto.WarehouseInfoPageDTO;
 import com.Li.entity.WarehouseInfo;
+import com.Li.exception.BusinessException;
 import com.Li.mapper.WarehouseInfoMapper;
 import com.Li.service.WarehouseInfoService;
 import com.Li.vo.WarehouseInfoPageVo;
@@ -13,6 +14,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -96,19 +98,19 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
             throw new IllegalArgumentException(MessageConstant.PARAM_NULL);
         }
         if (null == warehouseInfo.getId()) {
-            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_ID_NULL);
+            throw new BusinessException(MessageConstant.WAREHOUSE_ID_NULL);
         }
         if (StrUtil.isBlank(warehouseInfo.getWarehouseName())) {
-            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_NAME_NULL);
+            throw new BusinessException(MessageConstant.WAREHOUSE_NAME_NULL);
         }
         if (null == warehouseInfo.getAddress() || warehouseInfo.getAddress().isEmpty()) {
-            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_ADDRESS_NULL);
+            throw new BusinessException(MessageConstant.WAREHOUSE_ADDRESS_NULL);
         }
         if (null == warehouseInfo.getManagerId()) {
-            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_MANAGER_ID_NULL);
+            throw new BusinessException(MessageConstant.WAREHOUSE_MANAGER_ID_NULL);
         }
         if (null == warehouseInfo.getCapacity()) {
-            throw new IllegalArgumentException(MessageConstant.WAREHOUSE_CAPACITY_NULL);
+            throw new BusinessException(MessageConstant.WAREHOUSE_CAPACITY_NULL);
         }
         //修改
         warehouseInfoMapper.updateById(warehouseInfo);
@@ -123,14 +125,35 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
     public void status(Long id, Integer status) {
         //参数校验
         if (null == id || null == status) {
-            throw new IllegalArgumentException(MessageConstant.PARAM_NULL);
+            throw new BusinessException(MessageConstant.PARAM_NULL);
         }
         if (status != 0 && status != 1) {
-            throw new IllegalArgumentException(MessageConstant.STATUE_INVALID);
+            throw new BusinessException(MessageConstant.STATUE_INVALID);
         }
         //TODO:还需要先查询仓库中是否有非空闲的库位,如果有则无法禁用
         warehouseInfoMapper.update(null, new LambdaUpdateWrapper<WarehouseInfo>()
                 .eq(WarehouseInfo::getId, id)
                 .set(WarehouseInfo::getStatus, status));
+    }
+
+    /**
+     * 删除仓库信息
+     *
+     * @param ids
+     */
+    @Override
+    public void delete(List<Long> ids) {
+        //参数校验
+        if (null == ids || ids.isEmpty()) {
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //先查询仓库信息是否是禁用状态,如果不是禁用状态则无法删除
+        LambdaQueryWrapper<WarehouseInfo> lq = new LambdaQueryWrapper<>();
+        lq.in(WarehouseInfo::getId, ids)
+                .eq(WarehouseInfo::getStatus, 1);
+        if (warehouseInfoMapper.selectCount(lq) > 0) {
+            throw new BusinessException(MessageConstant.WAREHOUSE_STATUS_ERROR);
+        }
+        warehouseInfoMapper.deleteBatchIds(ids);
     }
 }

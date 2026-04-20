@@ -77,4 +77,15 @@ public class WarehouseInfoController {
         warehouseInfoService.status(id,status);
         return Result.success(MessageConstant.EDIT_SUCCESS);
     }
+
+    /**
+     * 删除仓库信息
+     * @param ids
+     */
+    @DeleteMapping("/delete")
+    public Result delete(@RequestParam List<Long> ids) {
+        log.info("删除仓库信息,{}",ids);
+        warehouseInfoService.delete(ids);
+        return Result.success(MessageConstant.DELETE_SUCCESS);
+    }
 }

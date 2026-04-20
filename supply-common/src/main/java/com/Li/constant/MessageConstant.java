@@ -20,8 +20,9 @@ public class MessageConstant {
     public static final String WAREHOUSE_ADDRESS_NULL = "仓库地址不能为空";
     public static final String WAREHOUSE_MANAGER_ID_NULL = "仓库管理员ID不能为空";
     public static final String WAREHOUSE_CAPACITY_NULL = "仓库容量不能为空";
-    public static final Object ADD_SUCCESS = "添加成功";
-    public static final Object EDIT_SUCCESS = "编辑成功";
-    public static final Object DELETE_SUCCESS = "删除成功";
+    public static final String ADD_SUCCESS = "添加成功";
+    public static final String EDIT_SUCCESS = "编辑成功";
+    public static final String DELETE_SUCCESS = "删除成功";
     public static final String WAREHOUSE_ID_NULL = "ID不能为空";
+    public static final String WAREHOUSE_STATUS_ERROR = "仓库为禁用，无法删除";
 }
