@@ -26,7 +26,7 @@ import java.util.List;
  * @since 2026-04-20
  */
 @RestController
-@RequestMapping("/warehouse/info")
+@RequestMapping("/warehouse-info")
 @Slf4j
 public class WarehouseInfoController {
     @Autowired

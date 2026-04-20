@@ -59,6 +59,11 @@ public class WarehouseInfo implements Serializable {
     private BigDecimal capacity;
 
     /**
+     * 已用容量
+     */
+    private BigDecimal usedCapacity;
+
+    /**
      * 状态（0: 禁用, 1: 启用）
      */
     private Integer status;
