@@ -8,6 +8,7 @@ import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.WarehouseInfoService;
 import com.Li.vo.WarehouseInfoPageVo;
+import com.Li.vo.WarehouseInfoShowVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -87,5 +88,16 @@ public class WarehouseInfoController {
         log.info("删除仓库信息,{}",ids);
         warehouseInfoService.delete(ids);
         return Result.success(MessageConstant.DELETE_SUCCESS);
+    }
+
+    /**
+     * 根据id查询仓库信息
+     * @param id
+     */
+    @GetMapping("show")
+    public Result show(Long id) {
+        log.info("查询仓库信息,{}",id);
+        WarehouseInfoShowVo info = warehouseInfoService.show(id);
+        return Result.success(info);
     }
 }

@@ -25,4 +25,5 @@ public class MessageConstant {
     public static final String DELETE_SUCCESS = "删除成功";
     public static final String WAREHOUSE_ID_NULL = "ID不能为空";
     public static final String WAREHOUSE_STATUS_ERROR = "仓库为禁用，无法删除";
+    public static final String WAREHOUSE_NOT_FOUND = "仓库不存在";
 }

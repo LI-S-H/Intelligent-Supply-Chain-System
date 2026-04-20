@@ -3,6 +3,7 @@ package com.Li.service;
 import com.Li.dto.WarehouseInfoPageDTO;
 import com.Li.entity.WarehouseInfo;
 import com.Li.vo.WarehouseInfoPageVo;
+import com.Li.vo.WarehouseInfoShowVo;
 
 import java.util.List;
 
@@ -25,4 +26,6 @@ public interface WarehouseInfoService {
     void status(Long id, Integer status);
 
     void delete(List<Long> ids);
+
+    WarehouseInfoShowVo show(Long id);
 }

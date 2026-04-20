@@ -49,6 +49,11 @@ public class WarehouseInfo implements Serializable {
     private Long managerId;
 
     /**
+     * 管理员名称
+     */
+    private String managerName;
+
+    /**
      * 仓库容量
      */
     private BigDecimal capacity;

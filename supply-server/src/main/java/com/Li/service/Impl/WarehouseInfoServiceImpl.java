@@ -8,6 +8,7 @@ import com.Li.exception.BusinessException;
 import com.Li.mapper.WarehouseInfoMapper;
 import com.Li.service.WarehouseInfoService;
 import com.Li.vo.WarehouseInfoPageVo;
+import com.Li.vo.WarehouseInfoShowVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -155,5 +156,27 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
             throw new BusinessException(MessageConstant.WAREHOUSE_STATUS_ERROR);
         }
         warehouseInfoMapper.deleteBatchIds(ids);
+    }
+
+    /**
+     * 根据id查询仓库信息
+     *
+     * @return
+     */
+    @Override
+    public WarehouseInfoShowVo show(Long id) {
+        //参数校验
+        if (null == id) {
+            throw new BusinessException(MessageConstant.PARAM_NULL);
+        }
+        //查询
+        WarehouseInfo warehouseInfo = warehouseInfoMapper.selectById(id);
+        if(warehouseInfo == null){
+            throw new BusinessException(MessageConstant.WAREHOUSE_NOT_FOUND);
+        }
+        //转换为VO对象
+        WarehouseInfoShowVo warehouseInfoShowVo = new WarehouseInfoShowVo();
+        BeanUtils.copyProperties(warehouseInfo, warehouseInfoShowVo);
+        return warehouseInfoShowVo;
     }
 }
