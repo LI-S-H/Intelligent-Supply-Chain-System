@@ -66,4 +66,15 @@ public class WarehouseInfoController {
         return Result.success(MessageConstant.EDIT_SUCCESS);
     }
 
+    /**
+     * 禁用或者启用仓库信息
+     * @param id
+     * @param status
+     */
+    @PutMapping("{status}/{id}")
+    public Result status(@PathVariable Long id,@PathVariable Integer status) {
+        log.info("禁用或者启用仓库信息,{},{}",id,status);
+        warehouseInfoService.status(id,status);
+        return Result.success(MessageConstant.EDIT_SUCCESS);
+    }
 }

@@ -113,4 +113,24 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
         //修改
         warehouseInfoMapper.updateById(warehouseInfo);
     }
+
+    /**
+     * 禁用或者启用仓库信息
+     *
+     * @param id
+     * @param status
+     */
+    public void status(Long id, Integer status) {
+        //参数校验
+        if (null == id || null == status) {
+            throw new IllegalArgumentException(MessageConstant.PARAM_NULL);
+        }
+        if (status != 0 && status != 1) {
+            throw new IllegalArgumentException(MessageConstant.STATUE_INVALID);
+        }
+        //TODO:还需要先查询仓库中是否有非空闲的库位,如果有则无法禁用
+        warehouseInfoMapper.update(null, new LambdaUpdateWrapper<WarehouseInfo>()
+                .eq(WarehouseInfo::getId, id)
+                .set(WarehouseInfo::getStatus, status));
+    }
 }

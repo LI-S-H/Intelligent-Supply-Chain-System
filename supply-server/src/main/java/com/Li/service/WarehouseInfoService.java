@@ -22,4 +22,5 @@ public interface WarehouseInfoService {
 
     void edit(WarehouseInfo warehouseInfo);
 
+    void status(Long id, Integer status);
 }
