@@ -60,12 +60,12 @@ public class InventoryStock implements Serializable {
     /**
      * 库位编码
      */
-    private Long locationCode;
+    private String locationCode;
 
     /**
      * 仓库ID
      */
-    private Long warehouseId;
+    private Integer warehouseId;
 
     /**
      * 总库存数量(包含次品量)
@@ -75,7 +75,7 @@ public class InventoryStock implements Serializable {
     /**
      * 次品量
      */
-    private Long badNum;
+    private Integer badNum;
 
     /**
      * 锁定数量
@@ -100,7 +100,7 @@ public class InventoryStock implements Serializable {
     /**
      * 库存成本(入库的时候输入,展示出总库存成本/天,单位库存成本X数量)
      */
-    private Long inventoryCost;
+    private Integer inventoryCost;
 
     /**
      * 创建时间

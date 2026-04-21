@@ -16,11 +16,11 @@ public class InventoryStockPageVo implements Serializable {
     private String productName; //商品名称
     private String productCode; //商品编码
     private String locationCode;  //库位编码
-    private String stockNum;//总数量
+    private Integer stockNum;//总数量
     private Integer lockNum; //锁定数量
     private Integer badNum; //次品量
     private Integer inTransitNum; //在途数量
     private Integer availableNum; //可用数量
     private Integer status; //状态
-    private String inventoryCost; //库存成本
+    private Integer inventoryCost; //库存成本
 }

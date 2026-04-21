@@ -112,4 +112,6 @@ public class WarehouseInfoController {
         List<WarehouseInfoListVo> list = warehouseInfoService.list();
         return Result.success(new ArrayResult(list));
     }
+
+    //TODO:未完成显示仓库管理员信息接口
 }
