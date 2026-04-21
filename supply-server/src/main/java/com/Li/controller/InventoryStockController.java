@@ -28,6 +28,11 @@ public class InventoryStockController {
     @Autowired
     private InventoryStockService inventoryStockService;
 
+    /**
+     * 分页查询库存信息
+     * @param pageDTO
+     * @return
+     */
     @GetMapping("/page")
     public Result<ArrayResult> page(InventoryStockPageDTO pageDTO) {
         List<InventoryStockPageVo> list = inventoryStockService.page(pageDTO);
