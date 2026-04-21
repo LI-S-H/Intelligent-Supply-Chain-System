@@ -2,6 +2,7 @@ package com.Li.service;
 
 import com.Li.dto.WarehouseInfoPageDTO;
 import com.Li.entity.WarehouseInfo;
+import com.Li.vo.WarehouseInfoListVo;
 import com.Li.vo.WarehouseInfoPageVo;
 import com.Li.vo.WarehouseInfoShowVo;
 
@@ -28,4 +29,7 @@ public interface WarehouseInfoService {
     void delete(List<Long> ids);
 
     WarehouseInfoShowVo show(Long id);
+
+    List<WarehouseInfoListVo> list();
+
 }

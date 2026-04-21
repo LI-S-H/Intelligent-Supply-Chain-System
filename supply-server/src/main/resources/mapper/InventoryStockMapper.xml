@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.Li.mapper.InventoryStockMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.Li.entity.InventoryStock">
+        <id column="id" property="id" />
+        <result column="product_id" property="productId" />
+        <result column="inventory_alert_rule_id" property="inventoryAlertRuleId" />
+        <result column="product_name" property="productName" />
+        <result column="product_code" property="productCode" />
+        <result column="location_id" property="locationId" />
+        <result column="location_code" property="locationCode" />
+        <result column="warehouse_id" property="warehouseId" />
+        <result column="stock_num" property="stockNum" />
+        <result column="bad_num" property="badNum" />
+        <result column="lock_num" property="lockNum" />
+        <result column="in_transit_num" property="inTransitNum" />
+        <result column="available_num" property="availableNum" />
+        <result column="status" property="status" />
+        <result column="inventory_cost" property="inventoryCost" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+        <result column="del_flag" property="delFlag" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, product_id, inventory_alert_rule_id, product_name, product_code, location_id, location_code, warehouse_id, stock_num, bad_num, lock_num, in_transit_num, available_num, status, inventory_cost, create_time, update_time, del_flag
+    </sql>
+
+</mapper>

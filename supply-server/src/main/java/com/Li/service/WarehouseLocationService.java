@@ -2,6 +2,7 @@ package com.Li.service;
 
 import com.Li.dto.WarehouseLocationPageDTO;
 import com.Li.entity.WarehouseLocation;
+import com.Li.vo.WarehouseInfoListVo;
 import com.Li.vo.WarehouseLocationPageVo;
 import com.Li.vo.WarehouseLocationShowVo;
 

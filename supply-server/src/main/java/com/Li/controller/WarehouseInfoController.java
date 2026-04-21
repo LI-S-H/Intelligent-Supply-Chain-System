@@ -7,8 +7,10 @@ import com.Li.entity.WarehouseInfo;
 import com.Li.result.ArrayResult;
 import com.Li.result.Result;
 import com.Li.service.WarehouseInfoService;
+import com.Li.vo.WarehouseInfoListVo;
 import com.Li.vo.WarehouseInfoPageVo;
 import com.Li.vo.WarehouseInfoShowVo;
+import com.Li.vo.WarehouseLocationShowVo;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -99,5 +101,15 @@ public class WarehouseInfoController {
         log.info("查询仓库信息,{}",id);
         WarehouseInfoShowVo info = warehouseInfoService.show(id);
         return Result.success(info);
+    }
+
+    /**
+     * 查询所有仓库信息
+     */
+    @GetMapping("/list")
+    public Result<ArrayResult> list() {
+        log.info("查询所有仓库的信息");
+        List<WarehouseInfoListVo> list = warehouseInfoService.list();
+        return Result.success(new ArrayResult(list));
     }
 }

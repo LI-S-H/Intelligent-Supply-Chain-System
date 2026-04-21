@@ -7,6 +7,7 @@ import com.Li.entity.WarehouseInfo;
 import com.Li.exception.BusinessException;
 import com.Li.mapper.WarehouseInfoMapper;
 import com.Li.service.WarehouseInfoService;
+import com.Li.vo.WarehouseInfoListVo;
 import com.Li.vo.WarehouseInfoPageVo;
 import com.Li.vo.WarehouseInfoShowVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -15,7 +16,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -178,5 +178,21 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
         WarehouseInfoShowVo warehouseInfoShowVo = new WarehouseInfoShowVo();
         BeanUtils.copyProperties(warehouseInfo, warehouseInfoShowVo);
         return warehouseInfoShowVo;
+    }
+
+    /**
+     * 查询所有仓库信息
+     *
+     * @return
+     */
+    @Override
+    public List<WarehouseInfoListVo> list() {
+        List<WarehouseInfo> warehouseInfos = warehouseInfoMapper.selectList(null);
+        List<WarehouseInfoListVo> list = warehouseInfos.stream().map(item -> {
+            WarehouseInfoListVo vo = new WarehouseInfoListVo();
+            BeanUtils.copyProperties(item, vo);
+            return vo;
+        }).toList();
+        return list;
     }
 }

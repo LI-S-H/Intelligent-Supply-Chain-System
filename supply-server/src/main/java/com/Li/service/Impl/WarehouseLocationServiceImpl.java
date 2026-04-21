@@ -126,7 +126,6 @@ public class WarehouseLocationServiceImpl implements WarehouseLocationService {
     /**
      * 根据id查询库位信息
      * @param id
-     * @return
      */
     @Override
     public WarehouseLocationShowVo show(Long id) {
@@ -135,13 +134,13 @@ public class WarehouseLocationServiceImpl implements WarehouseLocationService {
             throw new BusinessException(MessageConstant.PARAM_NULL);
         }
         //查询库位信息
-        WarehouseLocation location = warehouseLocationMapper.selectById(id);
-        if(location == null){
+        WarehouseLocation warehouseLocation = warehouseLocationMapper.selectById(id);
+        if(warehouseLocation == null){
             throw new BusinessException(MessageConstant.WAREHOUSE_LOCATION_NOT_FOUND);
         }
         //封装返回结果
         WarehouseLocationShowVo vo = new WarehouseLocationShowVo();
-        BeanUtils.copyProperties(location, vo);
+        BeanUtils.copyProperties(warehouseLocation, vo);
         return vo;
     }
 
