@@ -1,0 +1,19 @@
+package com.Li.service;
+
+import com.Li.dto.InboundOrderPageDTO;
+import com.Li.vo.InboundOrderPageVo;
+
+import java.util.List;
+
+/**
+ * <p>
+ * 入库单主表 服务类
+ * </p>
+ *
+ * @author Li
+ * @since 2026-04-27
+ */
+public interface InboundOrderService  {
+
+    List<InboundOrderPageVo> page(InboundOrderPageDTO pageDTO);
+}

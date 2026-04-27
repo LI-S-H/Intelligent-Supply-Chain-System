@@ -45,7 +45,7 @@ public class GlobalExceptionHandler {
      */
      @ExceptionHandler(Exception.class)
      public Result otherHandler(Exception e) {
-            log.error("发生未知异常！原因是：{}", e.getMessage());
+            log.error("发生未知异常！原因是：{}", e.getMessage(),e);
             return Result.error("发生未知异常！请联系管理员");
      }
 }
