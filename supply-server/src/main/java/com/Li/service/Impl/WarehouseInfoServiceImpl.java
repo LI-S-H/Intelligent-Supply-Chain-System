@@ -2,10 +2,13 @@ package com.Li.service.Impl;
 
 import cn.hutool.core.util.StrUtil;
 import com.Li.constant.MessageConstant;
+import com.Li.constant.StatusConstant;
 import com.Li.dto.WarehouseInfoPageDTO;
 import com.Li.entity.WarehouseInfo;
+import com.Li.entity.WarehouseLocation;
 import com.Li.exception.BusinessException;
 import com.Li.mapper.WarehouseInfoMapper;
+import com.Li.mapper.WarehouseLocationMapper;
 import com.Li.service.WarehouseInfoService;
 import com.Li.vo.WarehouseInfoListVo;
 import com.Li.vo.WarehouseInfoPageVo;
@@ -31,6 +34,8 @@ import java.util.List;
 public class WarehouseInfoServiceImpl implements WarehouseInfoService {
     @Autowired
     private WarehouseInfoMapper warehouseInfoMapper;
+    @Autowired
+    private WarehouseLocationMapper warehouseLocationMapper;
 
     /**
      * 分页查询仓库信息
@@ -131,10 +136,32 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
         if (status != 0 && status != 1) {
             throw new BusinessException(MessageConstant.STATUE_INVALID);
         }
-        //TODO:还需要先查询仓库中是否有非空闲的库位,如果有则无法禁用
-        warehouseInfoMapper.update(null, new LambdaUpdateWrapper<WarehouseInfo>()
+        
+        //查询仓库信息,获取旧状态用于CAS
+        WarehouseInfo warehouseInfo = warehouseInfoMapper.selectById(id);
+        if(warehouseInfo == null){
+            throw new BusinessException(MessageConstant.WAREHOUSE_NOT_FOUND);
+        }
+        Integer oldStatus = warehouseInfo.getStatus();
+        
+        //如果是禁用, 则需要先判断仓库是否有启用的库位, 如果有启用的库位则无法禁用
+        Long count = warehouseLocationMapper.selectCount(new LambdaQueryWrapper<WarehouseLocation>()
+                .eq(WarehouseLocation::getWarehouseId, id)
+                .eq(WarehouseLocation::getStatus, StatusConstant.ENABLE));
+        if (count > 0) {
+            throw new BusinessException(MessageConstant.WAREHOUSE_LOCATION_NOT_EMPTY);
+        }
+        
+        //使用CAS更新状态：只有当数据库中状态仍为旧状态时才更新
+        int rows = warehouseInfoMapper.update(null, new LambdaUpdateWrapper<WarehouseInfo>()
                 .eq(WarehouseInfo::getId, id)
+                .eq(WarehouseInfo::getStatus, oldStatus)
                 .set(WarehouseInfo::getStatus, status));
+        
+        //如果更新行数为0，说明状态已被其他线程修改
+        if(rows == 0){
+            throw new BusinessException(MessageConstant.STATUS_UPDATE_BY_OTHER);
+        }
     }
 
     /**
@@ -148,7 +175,7 @@ public class WarehouseInfoServiceImpl implements WarehouseInfoService {
         if (null == ids || ids.isEmpty()) {
             throw new BusinessException(MessageConstant.PARAM_NULL);
         }
-        //先查询仓库信息是否是禁用状态,如果不是禁用状态则无法删除
+        //先查询仓库下的库位是否是禁用状态,如果不是禁用状态则无法删除
         LambdaQueryWrapper<WarehouseInfo> lq = new LambdaQueryWrapper<>();
         lq.in(WarehouseInfo::getId, ids)
                 .eq(WarehouseInfo::getStatus, 1);

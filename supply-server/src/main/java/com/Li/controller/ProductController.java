@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import static com.Li.constant.SucessMessage.*;
+
 @RestController
 @RequestMapping("/product")
 @Slf4j
@@ -45,7 +47,7 @@ public class ProductController {
     public Result delete(@RequestParam List<Long> ids){
         log.info("根据ids批量删除商品，参数：{}",ids);
         productService.delete(ids);
-        return Result.success(MessageConstant.DELETE_SUCCESS);
+        return Result.success(DELETE_SUCCESS);
     }
 
     /**
@@ -57,7 +59,7 @@ public class ProductController {
     public Result add(@RequestBody ProductInfoDTO productInfoDTO){
         log.info("添加商品，参数：{}", productInfoDTO);
         productService.add(productInfoDTO);
-        return Result.success(MessageConstant.ADD_SUCCESS);
+        return Result.success(ADD_SUCCESS);
      }
 
      /**
@@ -81,7 +83,7 @@ public class ProductController {
     public Result edit(@RequestBody ProductInfoDTO productInfoDTO){
         log.info("编辑商品信息，参数：{}", productInfoDTO);
         productService.edit(productInfoDTO);
-        return Result.success(MessageConstant.EDIT_SUCCESS);
+        return Result.success(EDIT_SUCCESS);
      }
 
      /**

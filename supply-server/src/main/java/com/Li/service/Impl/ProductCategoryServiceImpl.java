@@ -13,6 +13,7 @@ import com.Li.service.ProductCategoryService;
 import com.Li.vo.ProductCategoryShowVo;
 import com.Li.vo.ProductCategoryVo;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageHelper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -294,6 +295,10 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
         if(status != StatusConstant.DISABLE && status != StatusConstant.ENABLE){
             throw new BusinessException(MessageConstant.STATUE_INVALID);
         }
+        
+        //保存旧状态用于CAS
+        Integer oldStatus = productCategory.getStatus();
+        
         //是父级分类
         if(productCategory.getParentId() == 0L){
             if(status == StatusConstant.DISABLE){
@@ -311,11 +316,15 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
                 if(productMapper.selectCount(lq2) > 0){
                     throw new BusinessException(MessageConstant.CATEGORY_HAS_ENABLE_PRODUCT);
                 }
-                //修改状态
-                productCategory.setStatus(status);
-            }else {
-                //修改为启用状态
-                productCategory.setStatus(status);
+            }
+            else{
+                //修改为启用状态时，需要检查父分类是否为禁用状态
+                LambdaQueryWrapper<ProductCategory> lq4 = new LambdaQueryWrapper<>();
+                lq4.eq(ProductCategory::getId, productCategory.getParentId())
+                        .eq(ProductCategory::getStatus, StatusConstant.DISABLE);
+                if(productCategoryMapper.selectCount(lq4) > 0){
+                    throw new BusinessException(MessageConstant.CATEGORY_HAS_DISABLE_PARENT);
+                }
             }
         }
         //是子级分类
@@ -329,8 +338,6 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
                 if(productMapper.selectCount(lq3) > 0){
                     throw new BusinessException(MessageConstant.CATEGORY_HAS_ENABLE_PRODUCT);
                 }
-                //修改状态
-                productCategory.setStatus(status);
             }
             //修改为启用状态时，需要检查父分类是否为禁用状态
             else{
@@ -340,10 +347,20 @@ public class ProductCategoryServiceImpl implements ProductCategoryService {
                 if(productCategoryMapper.selectCount(lq4) > 0){
                     throw new BusinessException(MessageConstant.CATEGORY_HAS_DISABLE_PARENT);
                 }
-                productCategory.setStatus(status);
             }
         }
-        //修改状态
-        productCategoryMapper.updateById(productCategory);
+        
+        //使用CAS修改状态：只有当数据库中状态仍为旧状态时才更新
+        LambdaUpdateWrapper<ProductCategory> lu = new LambdaUpdateWrapper<>();
+        lu.eq(ProductCategory::getId, id)
+          .eq(ProductCategory::getStatus, oldStatus)
+          .set(ProductCategory::getStatus, status);
+        
+        int rows = productCategoryMapper.update(null, lu);
+        
+        //如果更新行数为0，说明状态已被其他线程修改
+        if(rows == 0){
+            throw new BusinessException(MessageConstant.STATUS_UPDATE_BY_OTHER);
+        }
     }
 }

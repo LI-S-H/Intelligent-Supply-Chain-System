@@ -20,12 +20,11 @@ public class MessageConstant {
     public static final String WAREHOUSE_ADDRESS_NULL = "仓库地址不能为空";
     public static final String WAREHOUSE_MANAGER_ID_NULL = "仓库管理员ID不能为空";
     public static final String WAREHOUSE_CAPACITY_NULL = "仓库容量不能为空";
-    public static final String ADD_SUCCESS = "添加成功";
-    public static final String EDIT_SUCCESS = "编辑成功";
-    public static final String DELETE_SUCCESS = "删除成功";
     public static final String WAREHOUSE_ID_NULL = "ID不能为空";
     public static final String WAREHOUSE_STATUS_ERROR = "仓库为禁用，无法删除";
     public static final String WAREHOUSE_NOT_FOUND = "仓库不存在";
     public static final String WAREHOUSE_LOCATION_CAPACITY_EXCEED = "添加后的容量超过仓库总容量，无法添加新的库位";
     public static final String WAREHOUSE_LOCATION_NOT_FOUND = "仓库位置不存在";
+    public static final String STATUS_UPDATE_BY_OTHER = "状态已被其他人修改，请刷新后重试";
+    public static final String WAREHOUSE_LOCATION_NOT_EMPTY = "有使用中的库位，无法禁用或删除";
 }

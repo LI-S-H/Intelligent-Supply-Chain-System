@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import static com.Li.constant.SucessMessage.*;
+
 /**
  * <p>
  *  前端控制器
@@ -49,7 +51,7 @@ public class WarehouseLocationController {
     public Result add(@RequestBody WarehouseLocation warehouseLocation) {
         log.info("添加仓库位置信息,{}",warehouseLocation);
         warehouseLocationService.add(warehouseLocation);
-        return Result.success(MessageConstant.ADD_SUCCESS);
+        return Result.success(ADD_SUCCESS);
     }
 
     /**
@@ -60,7 +62,7 @@ public class WarehouseLocationController {
     public Result edit(@RequestBody WarehouseLocation warehouseLocation) {
         log.info("修改仓库位置信息,{}",warehouseLocation);
         warehouseLocationService.edit(warehouseLocation);
-        return Result.success(MessageConstant.EDIT_SUCCESS);
+        return Result.success(EDIT_SUCCESS);
     }
 
     /**
@@ -72,7 +74,7 @@ public class WarehouseLocationController {
     public Result delete(@RequestParam List< Long> ids) {
         log.info("删除仓库位置信息,{}",ids);
         warehouseLocationService.delete(ids);
-        return Result.success(MessageConstant.DELETE_SUCCESS);
+        return Result.success(DELETE_SUCCESS);
     }
 
     /**

@@ -16,6 +16,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import static com.Li.constant.SucessMessage.DELETE_SUCCESS;
+import static com.Li.constant.SucessMessage.EDIT_SUCCESS;
+
 /**
  * <p>
  * 商品分类表 前端控制器
@@ -80,7 +83,7 @@ public class ProductCategoryController {
     public Result deleteCategory(@RequestParam List<Long> ids) {
         log.info("删除分类参数：{}", ids);
         productCategoryService.delete(ids);
-        return Result.success(MessageConstant.DELETE_SUCCESS);
+        return Result.success(DELETE_SUCCESS);
     }
 
     /**
@@ -93,7 +96,7 @@ public class ProductCategoryController {
     public Result editCategory(@RequestBody ProductCategoryEditDTO productCategoryEditDTO) {
         log.info("修改分类参数：{}", productCategoryEditDTO);
         productCategoryService.editCategory(productCategoryEditDTO);
-        return Result.success(MessageConstant.EDIT_SUCCESS);
+        return Result.success(EDIT_SUCCESS);
     }
 
     /**
@@ -121,6 +124,6 @@ public class ProductCategoryController {
         log.info("修改分类状态为：{}", status);
         log.info("修改分类的id为：{}", id);
         productCategoryService.changeStatus(id,status);
-        return Result.success(MessageConstant.EDIT_SUCCESS);
+        return Result.success(EDIT_SUCCESS);
     }
 }
