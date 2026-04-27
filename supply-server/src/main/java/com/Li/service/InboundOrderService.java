@@ -1,6 +1,7 @@
 package com.Li.service;
 
 import com.Li.dto.InboundOrderPageDTO;
+import com.Li.entity.InboundOrder;
 import com.Li.vo.InboundOrderPageVo;
 
 import java.util.List;
@@ -16,4 +17,6 @@ import java.util.List;
 public interface InboundOrderService  {
 
     List<InboundOrderPageVo> page(InboundOrderPageDTO pageDTO);
+
+    InboundOrder getById(Long id);
 }

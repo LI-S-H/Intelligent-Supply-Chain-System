@@ -75,4 +75,15 @@ public class InboundOrderServiceImpl implements InboundOrderService {
         }).toList();
         return list;
     }
+
+    /**
+     * 根据id查询
+     *
+     * @param id
+     * @return
+     */
+    @Override
+    public InboundOrder getById(Long id) {
+        return inboundOrderMapper.selectById(id);
+    }
 }

@@ -42,4 +42,11 @@ public class InboundOrderController {
         return Result.success(page);
     }
 
+    @GetMapping("detail")
+    public Result detail(Long id) {
+        log.info("查询入库单详情,参数: {}", id);
+        InboundOrder order = inboundOrderService.getById(id);
+        return Result.success(order);
+    }
+
 }
