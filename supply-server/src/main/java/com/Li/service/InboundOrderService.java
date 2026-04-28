@@ -1,5 +1,6 @@
 package com.Li.service;
 
+import com.Li.dto.InboundOrderAddDTO;
 import com.Li.dto.InboundOrderPageDTO;
 import com.Li.entity.InboundOrder;
 import com.Li.vo.InboundOrderPageVo;
@@ -19,4 +20,6 @@ public interface InboundOrderService  {
     List<InboundOrderPageVo> page(InboundOrderPageDTO pageDTO);
 
     InboundOrder getById(Long id);
+
+    void add(InboundOrderAddDTO addDTO);
 }
