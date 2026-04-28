@@ -32,6 +32,7 @@
 
     <!-- 通用查询结果列 -->
     <sql id="Base_Column_List">
+        <!--suppress SqlNoDataSourceInspection -->
         id, inbound_no, warehouse_id, warehouse_name, source_order_id, supplier_id, supplier_name, source_order_no, order_type, status, actual_num, expect_num, shipping_cost, import_inventory_cost, other_cost, operator_id, operator_name, auditor_id, auditor_name, remark, stocking_time, create_time, update_time, del_flag
     </sql>
 
