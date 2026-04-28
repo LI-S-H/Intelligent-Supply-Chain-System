@@ -85,22 +85,22 @@ public class InboundOrder implements Serializable {
     /**
      * 应收总数量
      */
-    private Long expectNum;
+    private Integer expectNum;
 
     /**
      * 运费
      */
-    private Long shippingCost;
+    private Integer shippingCost;
 
     /**
      * 入库总费用
      */
-    private Long importInventoryCost;
+    private Integer importInventoryCost;
 
     /**
      * 其他费用
      */
-    private Long otherCost;
+    private Integer otherCost;
 
     /**
      * 制单人ID
@@ -115,7 +115,7 @@ public class InboundOrder implements Serializable {
     /**
      * 审核人ID
      */
-    private Long auditorId;
+    private Integer auditorId;
 
     /**
      * 审核人名

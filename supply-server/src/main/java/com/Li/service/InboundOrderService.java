@@ -2,6 +2,7 @@ package com.Li.service;
 
 import com.Li.dto.InboundOrderAddDTO;
 import com.Li.dto.InboundOrderPageDTO;
+import com.Li.dto.InboundOrderStatusDTO;
 import com.Li.entity.InboundOrder;
 import com.Li.vo.InboundOrderPageVo;
 
@@ -22,4 +23,6 @@ public interface InboundOrderService  {
     InboundOrder getById(Long id);
 
     void add(InboundOrderAddDTO addDTO);
+
+    void updateStatus(InboundOrderStatusDTO statusDTO);
 }

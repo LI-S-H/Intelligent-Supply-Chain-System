@@ -32,9 +32,15 @@
         <knife4j>2.0.9</knife4j>
         <mybatis.plus>3.5.1</mybatis.plus>
         <hutool>5.8.27</hutool>
+        <redisson>4.3.0</redisson>
     </properties>
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>org.redisson</groupId>
+                <artifactId>redisson</artifactId>
+                <version>${redisson}</version>
+            </dependency>
             <!-- MyBatis-Plus 核心依赖 -->
             <dependency>
                 <groupId>com.baomidou</groupId>

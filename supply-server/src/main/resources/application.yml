@@ -16,6 +16,13 @@ spring:
     host: ${supply.redis.host}
     port: ${supply.redis.port}
     password: ${supply.redis.password}
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+        max-wait: -1
 
 mybatis:
   #mapper配置文件

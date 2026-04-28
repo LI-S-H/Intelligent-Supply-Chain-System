@@ -27,4 +27,10 @@ public class MessageConstant {
     public static final String WAREHOUSE_LOCATION_NOT_FOUND = "仓库位置不存在";
     public static final String STATUS_UPDATE_BY_OTHER = "状态已被其他人修改，请刷新后重试";
     public static final String WAREHOUSE_LOCATION_NOT_EMPTY = "有使用中的库位，无法禁用或删除";
+    public static final String INBOUND_NOT_EXIST = "入库单不存在";
+    public static final String INBOUND_ALREADY_COMPLETED_NOT_CANCEL = "入库单已完成，无法取消";
+    public static final String INBOUND_NOT_ALLOW_UPDATE_STATUS = "已完成或取消的入库单状态不允许修改";
+    public static final String SYSTEM_BUSY = "系统繁忙，请稍后再试";
+    public static final String ERROR = "发生错误，请稍后再试,如果问题持续存在，请联系管理员";
+    public static final String INBOUND_ALREADY_COMPLETED_BY_OTHER = "入库单已被其他人完成，请刷新后重试";
 }

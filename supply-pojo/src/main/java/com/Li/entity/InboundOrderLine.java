@@ -60,7 +60,7 @@ public class InboundOrderLine implements Serializable {
     /**
      * 次品量
      */
-    private Long badNum;
+    private Integer badNum;
 
     /**
      * 实收数量
@@ -70,17 +70,17 @@ public class InboundOrderLine implements Serializable {
     /**
      * 单位库存成本（填入时自动更新库存表的库存花费）
      */
-    private Long unitInventoryCost;
+    private Integer unitInventoryCost;
 
     /**
      * 单位入库成本
      */
-    private Long unitImportInventoryCost;
+    private Integer unitImportInventoryCost;
 
     /**
      * 库位ID（逻辑外键 -> location.id）
      */
-    private Integer locationId;
+    private Long locationId;
 
     /**
      * 目标库位编码（可为空）

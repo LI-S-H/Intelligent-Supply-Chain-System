@@ -65,7 +65,7 @@ public class InventoryStock implements Serializable {
     /**
      * 仓库ID
      */
-    private Integer warehouseId;
+    private Long warehouseId;
 
     /**
      * 总库存数量(包含次品量)

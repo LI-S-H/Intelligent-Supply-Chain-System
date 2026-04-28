@@ -4,6 +4,7 @@ package com.Li.controller;
 import com.Li.constant.SucessMessage;
 import com.Li.dto.InboundOrderAddDTO;
 import com.Li.dto.InboundOrderPageDTO;
+import com.Li.dto.InboundOrderStatusDTO;
 import com.Li.entity.InboundOrder;
 import com.Li.result.Result;
 import com.Li.service.InboundOrderService;
@@ -63,5 +64,16 @@ public class InboundOrderController {
         log.info("新增入库单,参数: {}", addDTO);
         inboundOrderService.add(addDTO);
         return Result.success(SucessMessage.ADD_SUCCESS);
+    }
+
+    /**
+     * 修改入库单状态
+     * @return
+     */
+    @PutMapping("/status")
+    public Result updateStatus(@RequestBody InboundOrderStatusDTO statusDTO) {
+        log.info("修改入库单状态,参数: {}", statusDTO);
+        inboundOrderService.updateStatus(statusDTO);
+        return Result.success(SucessMessage.UPDATE_SUCCESS);
     }
 }
